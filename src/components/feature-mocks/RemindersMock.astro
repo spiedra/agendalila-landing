@@ -1,48 +1,65 @@
 ---
-// Reminders feature mock — a WhatsApp-style thread seen from the SALON's phone:
-// AgendaLila's reminder is the SENT message (green, right); the client's reply
-// is RECEIVED (grey, left). WhatsApp send is one-tap-assisted today (fully
-// automatic WhatsApp is roadmap), so this reads as a real conversation.
+/**
+ * The Recordatorios feature's phone screen: the reminder email a client gets
+ * the day before, and the switches that send each message on its own. The
+ * WhatsApp switch is off and carries the "Próximamente" pill, because WhatsApp
+ * reminders are not live (`soon` in `src/data/features.ts`).
+ *
+ * Fill a `PhoneFrame`'s slot with it: it lays itself out over the whole screen
+ * and keeps its top clear of the notch. Names and the studio are fictional.
+ * The switches are pictures of the app's settings, not controls.
+ */
+import { soonLabel } from "../../data/features";
+
+/** One automatic message, and whether the studio has it switched on. */
+interface Reminder {
+  label: string;
+  on: boolean;
+  /** Not live yet: shown switched off, with the "Próximamente" pill. */
+  soon?: boolean;
+}
+
+const REMINDERS: readonly Reminder[] = [
+  { label: "Confirmación al reservar", on: true },
+  { label: "Aviso 24 h antes", on: true },
+  { label: "Saludo de cumpleaños", on: true },
+  { label: "WhatsApp", on: false, soon: true },
+];
 ---
 
-<div
-  class="w-[240px] overflow-hidden rounded-[28px] bg-white p-4 shadow-[var(--shadow-lg)]"
->
-  <div class="mb-2 flex justify-center">
-    <span
-      class="rounded-full bg-lilac-700 px-2.5 py-0.5 text-[9px] font-bold uppercase tracking-[0.12em] text-white"
+<div class="absolute inset-0 flex flex-col gap-2.5 bg-white px-4 pt-12 pb-4">
+  <b class="text-base font-semibold">Recordatorios</b>
+
+  <div class="rounded-2xl bg-mist p-3">
+    <small class="text-xs text-navy/70">Para: mariana@correo.com</small><br />
+    <b class="font-semibold">Mañana te esperamos a las 14:00</b><br />
+    <small class="text-xs text-navy/70"
+      >Pestañas voluminosas con Ana · Estudio Lila. ¿Necesitás cambiar la hora?
+      Respondé este correo.</small
     >
-      Próximamente
-    </span>
   </div>
-  <div class="mb-2 text-center text-[11px] text-lilac-700/70">
-    Mariana Castro · hoy 18:02
-  </div>
-  <div class="flex flex-col">
-    {/* Salon → client: the reminder AgendaLila sends (sent = green, right) */}
-    <div
-      class="mb-2 ml-auto max-w-[88%] rounded-2xl rounded-br-[4px] px-3.5 py-[11px] text-[13px] leading-[1.4]"
-      style="background:#d3f9d8; color:#1d4b2d;"
-    >
-      Hola Mariana 💜 te recordamos tu cita mañana <strong
-        >martes 17 a las 14:00</strong
-      > en Amorelila Estética para extensión de pestañas voluminosas con Estefanía.
-    </div>
-    <div
-      class="mb-1 ml-auto max-w-[88%] rounded-2xl rounded-br-[4px] px-3.5 py-[11px] text-[11px] leading-[1.4]"
-      style="background:#d3f9d8; color:#1d4b2d;"
-    >
-      Si necesitás cambiarla, respondé acá o tocá → amorelila.agendalila.com
-    </div>
-    <div class="mb-2 px-1 text-right text-[10px] text-lilac-700/70">
-      enviado · 18:02
-    </div>
-    {/* Client → salon: her reply (received = grey, left) */}
-    <div
-      class="max-w-[88%] self-start rounded-2xl rounded-bl-[4px] bg-lilac-150 px-3.5 py-[11px] text-[13px] leading-[1.4] text-lilac-900"
-    >
-      ¡Perfecto, ahí estaré! 💜
-    </div>
-    <div class="px-1 text-left text-[10px] text-lilac-700/70">18:04</div>
-  </div>
+
+  {
+    REMINDERS.map((reminder) => (
+      <div class="flex items-center justify-between gap-2 rounded-2xl bg-mist p-3">
+        <span>
+          {reminder.label}
+          {reminder.soon && (
+            <span class="ml-1.5 rounded-full bg-lilac px-2 py-px text-[11px] font-semibold text-navy">
+              {soonLabel}
+            </span>
+          )}
+        </span>
+        <i
+          aria-hidden="true"
+          class:list={[
+            "flex h-5 w-[34px] flex-none items-center rounded-full px-[3px]",
+            reminder.on ? "justify-end bg-violet" : "justify-start bg-grey",
+          ]}
+        >
+          <span class="size-3.5 rounded-full bg-white" />
+        </i>
+      </div>
+    ))
+  }
 </div>

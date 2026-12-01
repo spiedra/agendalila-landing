@@ -1,0 +1,190 @@
+/**
+ * The product story's motion. From 600px wide, the story's block pins to the
+ * screen and scrolling steps through the features one at a time: the text and
+ * the phone screen change together, each step snaps into place, a bar along
+ * the bottom shows how far the story has gone, and the tabs jump to a step.
+ * Below 600px nothing pins: each feature's phone fades and rises in as it
+ * scrolls into view.
+ *
+ * Without this module the story is its stacked layout (`Features.astro`), every
+ * feature in sequence. This module alone switches the block to its pinned
+ * layout, by adding `story--pinned`, and only while the screen is wide enough.
+ * Below 600px a pinned frame would leave each feature's copy one screen to
+ * share with its phone, which is too little for every word of it.
+ */
+import { gsap } from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import type Lenis from "lenis";
+
+/** The class that lays the story out as one pinned frame (`Features.astro`). */
+const PINNED_CLASS = "story--pinned";
+/** Where pinning starts, and where the stacked layout ends. */
+const PINNED_QUERY = "(min-width: 600px)";
+const STACKED_QUERY = "(max-width: 599.98px)";
+/** Scroll per feature while pinned, in % of the viewport's height. */
+const STEP_LENGTH_PERCENT = 90;
+/** Seconds the snap to the nearest step takes, once scrolling stops. */
+const SNAP_DURATION = 0.6;
+/** Seconds a tab's scroll to its step takes. */
+const TAB_SCROLL_DURATION = 1.2;
+/** Seconds the outgoing feature takes to leave, and the incoming to arrive. */
+const LEAVE_DURATION = 0.5;
+const ENTER_DURATION = 0.8;
+/** How far the text moves as it leaves and arrives, in px, scaled by direction. */
+const TEXT_LEAVE_Y = 30;
+const TEXT_ENTER_Y = 40;
+/** How far the screen moves as it leaves and arrives, in % of its height. */
+const SCREEN_LEAVE_Y_PERCENT = 8;
+const SCREEN_ENTER_Y_PERCENT = 12;
+/** How far a stacked phone rises as it enters, in px, and in how long. */
+const PHONE_RISE_Y = 40;
+const PHONE_RISE_DURATION = 1;
+
+/** The parts of the story the motion moves, in feature order. */
+interface StoryParts {
+  texts: HTMLElement[];
+  phones: HTMLElement[];
+  tabs: HTMLButtonElement[];
+  progress: HTMLElement | null;
+}
+
+/**
+ * Pin the story and step it through its features from 600px; below that, let
+ * each phone rise in as it enters. Crossing 600px either way switches between
+ * the two: `gsap.matchMedia` reverts the GSAP side, and the pinned branch's
+ * cleanup removes what GSAP did not make, the class and the tab listeners.
+ *
+ * @param stage - the element marked `data-motion="story"`, holding the tabs,
+ *   one `[data-story-text]` and one `[data-story-phone]` per feature, and the
+ *   progress bar
+ * @param lenis - the page's smooth scroll, which carries a tab's jump
+ */
+export function productStory(stage: HTMLElement, lenis: Lenis): void {
+  const parts: StoryParts = {
+    texts: gsap.utils.toArray<HTMLElement>("[data-story-text]", stage),
+    phones: gsap.utils.toArray<HTMLElement>("[data-story-phone]", stage),
+    tabs: gsap.utils.toArray<HTMLButtonElement>("[data-story-tab]", stage),
+    progress: stage.querySelector<HTMLElement>("[data-story-progress]"),
+  };
+  if (parts.texts.length < 2) return;
+
+  const media = gsap.matchMedia();
+  media.add(PINNED_QUERY, () => pinStory(stage, parts, lenis));
+  media.add(STACKED_QUERY, () => riseInPhones(parts.phones));
+}
+
+/**
+ * Lay the story out as one frame, pin it for one step of scroll per feature
+ * and show the feature the scroll is on.
+ *
+ * @returns the cleanup that undoes what `gsap.matchMedia` does not revert
+ */
+function pinStory(
+  stage: HTMLElement,
+  { texts, phones, tabs, progress }: StoryParts,
+  lenis: Lenis,
+): () => void {
+  const count = texts.length;
+  const lastStep = count - 1;
+  stage.classList.add(PINNED_CLASS);
+
+  gsap.set([...texts.slice(1), ...phones.slice(1)], { autoAlpha: 0 });
+  let current = 0;
+  markCurrentTab(tabs, current);
+
+  const everyPart = [...texts, ...phones];
+  const show = (next: number): void => {
+    if (next === current) return;
+    const direction = next > current ? 1 : -1;
+    const outgoing = [texts[current], phones[current]];
+    gsap.killTweensOf(everyPart);
+    gsap.set(
+      everyPart.filter((part) => !outgoing.includes(part)),
+      { autoAlpha: 0 },
+    );
+    gsap.to(texts[current], {
+      autoAlpha: 0,
+      y: -TEXT_LEAVE_Y * direction,
+      duration: LEAVE_DURATION,
+      ease: "power2.out",
+    });
+    gsap.fromTo(
+      texts[next],
+      { autoAlpha: 0, y: TEXT_ENTER_Y * direction },
+      { autoAlpha: 1, y: 0, duration: ENTER_DURATION, ease: "expo.out" },
+    );
+    gsap.to(phones[current], {
+      autoAlpha: 0,
+      yPercent: -SCREEN_LEAVE_Y_PERCENT * direction,
+      duration: LEAVE_DURATION,
+    });
+    gsap.fromTo(
+      phones[next],
+      { autoAlpha: 0, yPercent: SCREEN_ENTER_Y_PERCENT * direction },
+      { autoAlpha: 1, yPercent: 0, duration: ENTER_DURATION, ease: "expo.out" },
+    );
+    markCurrentTab(tabs, next);
+    current = next;
+  };
+
+  const pin = ScrollTrigger.create({
+    trigger: stage,
+    start: "top top",
+    end: `+=${count * STEP_LENGTH_PERCENT}%`,
+    pin: true,
+    snap: {
+      snapTo: 1 / lastStep,
+      duration: SNAP_DURATION,
+      ease: "power2.inOut",
+    },
+    onUpdate: (self) => {
+      if (progress) gsap.set(progress, { scaleX: self.progress });
+      show(Math.min(lastStep, Math.round(self.progress * lastStep)));
+    },
+  });
+
+  const jumpTo = (step: number): void => {
+    const distance = pin.end - pin.start;
+    lenis.scrollTo(pin.start + (distance * step) / lastStep, {
+      duration: TAB_SCROLL_DURATION,
+    });
+  };
+  const listeners = tabs.map((tab, step) => {
+    const onClick = (): void => jumpTo(step);
+    tab.addEventListener("click", onClick);
+    return onClick;
+  });
+
+  // `gsap.matchMedia` reverts what this function made as it ran; the tweens
+  // `show` starts later on scroll are not among them, so they go here.
+  return () => {
+    gsap.killTweensOf(everyPart);
+    gsap.set(everyPart, { clearProps: "opacity,visibility,transform" });
+    stage.classList.remove(PINNED_CLASS);
+    tabs.forEach((tab, step) => {
+      tab.removeEventListener("click", listeners[step]);
+      tab.removeAttribute("aria-current");
+    });
+  };
+}
+
+/** Mark the tab of the feature on screen as the current step, and no other. */
+function markCurrentTab(tabs: HTMLButtonElement[], current: number): void {
+  tabs.forEach((tab, step) => {
+    if (step === current) tab.setAttribute("aria-current", "step");
+    else tab.removeAttribute("aria-current");
+  });
+}
+
+/** Fade and raise each stacked phone in as it scrolls into view. */
+function riseInPhones(phones: HTMLElement[]): void {
+  for (const phone of phones) {
+    gsap.from(phone, {
+      autoAlpha: 0,
+      y: PHONE_RISE_Y,
+      duration: PHONE_RISE_DURATION,
+      ease: "expo.out",
+      scrollTrigger: { trigger: phone, start: "top 85%" },
+    });
+  }
+}

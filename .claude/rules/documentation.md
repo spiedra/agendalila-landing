@@ -48,8 +48,9 @@ why**. No tool checks any of this, so this rule is the check.
 
 ## Example (the shape to copy)
 
-The header of `src/components/Feature.astro`: what one instance renders, how its two
-columns are laid out, and how `reverse` changes that on desktop and not on mobile.
+The header of `src/components/Features.astro`: what one feature's article renders,
+how the stacked and pinned layouts lay it out, and how `story--pinned` switches
+between them, only when the motion module runs and only from 600px.
 
 ## Documents
 

@@ -25,6 +25,7 @@ import { heroMotion } from "./hero";
 import { marqueeMotion } from "./marquee";
 import { fillText } from "./fill-text";
 import { stackPains } from "./pains";
+import { productStory } from "./story";
 
 /** The `data-motion` names a section can carry, one per motion module. */
 export type MotionName =
@@ -51,6 +52,10 @@ const SECTION_MODULES: ReadonlyArray<readonly [MotionName, SectionModule]> = [
   ["marquee", (lenis) => marqueeMotion(lenis)],
   ["fill", () => motionElements("fill").forEach((el) => fillText(el))],
   ["pains", () => motionElements("pains").forEach((el) => stackPains(el))],
+  [
+    "story",
+    (lenis) => motionElements("story").forEach((el) => productStory(el, lenis)),
+  ],
 ];
 
 /**
