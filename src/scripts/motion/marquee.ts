@@ -5,10 +5,12 @@
  *
  * The loop is seamless because `RubrosMarquee.astro` renders the track as two
  * identical halves: sliding by exactly one half lands on a frame identical to
- * the first, where the loop restarts. Without this module the strip is still,
- * and fully readable.
+ * the first, where the loop restarts. The loop pauses while the strip is off
+ * screen, so it costs nothing out of sight. Without this module the strip is
+ * still, and fully readable.
  */
 import { gsap } from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 import type Lenis from "lenis";
 
 /** Seconds for one full loop at the resting pace. */
@@ -26,8 +28,9 @@ const PACE_EASE_SECONDS = 0.3;
  * @param lenis - the page's smooth scroll, whose velocity sets the pace
  */
 export function marqueeMotion(lenis: Lenis): void {
-  const track = document.querySelector('[data-motion="marquee"] [data-track]');
-  if (!track) return;
+  const strip = document.querySelector('[data-motion="marquee"]');
+  const track = strip?.querySelector("[data-track]");
+  if (!strip || !track) return;
 
   const loop = gsap.to(track, {
     xPercent: -50,
@@ -35,6 +38,14 @@ export function marqueeMotion(lenis: Lenis): void {
     ease: "none",
     repeat: -1,
   });
+  const onScreen = ScrollTrigger.create({
+    trigger: strip,
+    start: "top bottom",
+    end: "bottom top",
+    onToggle: ({ isActive }) => (isActive ? loop.resume() : loop.pause()),
+  });
+  // onToggle fires only on a change; a strip that starts off screen starts paused.
+  if (!onScreen.isActive) loop.pause();
 
   lenis.on("scroll", ({ velocity }: Lenis) => {
     const boost = Math.abs(velocity) / VELOCITY_PER_STEP;
