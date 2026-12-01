@@ -8,7 +8,10 @@
 
 /** One feature of the product story. */
 export interface Feature {
-  /** The one-word name on the story's tab and above the title. */
+  /** The label above the feature's title. */
+  eyebrow: string;
+  /** The feature's one-word name on the story's tab, where the eyebrow is too
+   * long to fit. */
   tab: string;
   title: string;
   description: string;
@@ -30,6 +33,7 @@ export const soonLabel = "Próximamente";
 
 export const features: readonly Feature[] = [
   {
+    eyebrow: "Agenda",
     tab: "Agenda",
     title: "Una vista de tu día que se entiende al toque.",
     description:
@@ -42,6 +46,7 @@ export const features: readonly Feature[] = [
     mock: "agenda",
   },
   {
+    eyebrow: "Ficha de cliente · CRM",
     tab: "Clientes",
     title: "Te acordás de cada cliente. El sistema se acuerda por vos.",
     description:
@@ -54,6 +59,7 @@ export const features: readonly Feature[] = [
     mock: "crm",
   },
   {
+    eyebrow: "Recordatorios",
     tab: "Recordatorios",
     title: "Que no se te pase recordarle a nadie.",
     description:
@@ -66,6 +72,7 @@ export const features: readonly Feature[] = [
     mock: "reminders",
   },
   {
+    eyebrow: "Tu página de reservas",
     tab: "Reservas",
     title: "Tu propia página de reservas — con tu marca, no la nuestra.",
     description:
@@ -78,6 +85,7 @@ export const features: readonly Feature[] = [
     mock: "booking",
   },
   {
+    eyebrow: "Métricas",
     tab: "Métricas",
     title: "Sabés cómo te fue el mes sin abrir Excel.",
     description:
