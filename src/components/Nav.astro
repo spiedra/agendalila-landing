@@ -11,6 +11,9 @@
  *
  * Under 720px the links move into a drawer behind a toggle, and the call to
  * action shows its short label so it stays on one line.
+ *
+ * The pill row carries `data-site-nav`, the hook the motion module reads the
+ * nav's position and wordmark from; the drawer below it never moves it.
  */
 import Logo from "./Logo.astro";
 import { site } from "../data/site";
@@ -25,7 +28,10 @@ const link =
   data-ground="dark"
   class="group pointer-events-none fixed inset-x-0 top-[calc(12px+env(safe-area-inset-top,0px))] z-50 px-[max(5vw,16px)] text-white [--logo-ink:var(--color-white)] data-[ground=light]:text-navy data-[ground=light]:[--logo-ink:var(--color-navy)]"
 >
-  <div class="mx-auto flex max-w-[1440px] items-center justify-between gap-4">
+  <div
+    data-site-nav
+    class="mx-auto flex max-w-[1440px] items-center justify-between gap-4"
+  >
     <a
       href="/#top"
       aria-label="AgendaLila, inicio"

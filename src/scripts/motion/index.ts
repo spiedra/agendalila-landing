@@ -73,7 +73,7 @@ const SECTION_MODULES: ReadonlyArray<readonly [MotionName, SectionModule]> = [
  * only the nav's ground switching runs, since it changes colour, not position.
  */
 export function initMotion(): void {
-  const nav = document.querySelector<HTMLElement>("[data-ground]");
+  const nav = document.querySelector<HTMLElement>("[data-site-nav]");
   if (nav) navTheme(nav);
 
   if (prefersReducedMotion()) return;

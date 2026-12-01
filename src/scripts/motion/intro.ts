@@ -113,7 +113,7 @@ interface Overlay {
  */
 function buildOverlay(): Overlay | undefined {
   const template = document.querySelector<HTMLTemplateElement>("#intro-mark");
-  const navWordmark = document.querySelector("[data-ground] svg");
+  const navWordmark = document.querySelector("[data-site-nav] svg");
   if (!template || !navWordmark) return undefined;
 
   const element = template.content.firstElementChild?.cloneNode(true);

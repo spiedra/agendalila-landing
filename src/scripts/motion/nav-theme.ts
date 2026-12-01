@@ -1,8 +1,10 @@
 /**
  * Keeps the fixed nav legible over every section: the nav takes the ground
- * (`data-ground="dark" | "light"`) of the section passing beneath it, read from
- * that section's `data-nav`. The nav's CSS restyles its pills from that
- * attribute; this module only decides which ground it is on.
+ * (`data-ground="dark" | "light"`) of the section passing beneath its pills,
+ * read from that section's `data-nav`. The nav's CSS restyles its pills from
+ * that attribute; this module only decides which ground it is on. The probe is
+ * the pill row's centre line, not the header's, so the phone drawer opening
+ * below the pills does not move it.
  *
  * Restyling to the ground is a colour state, not motion, so this runs under
  * `prefers-reduced-motion` too, and depends on neither GSAP nor Lenis: it reads
@@ -12,17 +14,20 @@
 type Ground = "dark" | "light";
 
 /**
- * Follow the ground beneath the nav as the page scrolls.
+ * Follow the ground beneath the nav's pills as the page scrolls.
  *
- * @param nav - the fixed nav, carrying `data-ground`
+ * @param pills - the nav's pill row (`data-site-nav`), inside the element
+ *   carrying `data-ground`
  */
-export function navTheme(nav: HTMLElement): void {
+export function navTheme(pills: HTMLElement): void {
+  const nav = pills.closest<HTMLElement>("[data-ground]");
+  if (!nav) return;
   const sections = [...document.querySelectorAll<HTMLElement>("[data-nav]")];
   let frameRequested = false;
 
   const update = () => {
     frameRequested = false;
-    const section = sectionUnder(nav, sections);
+    const section = sectionUnder(pills, sections);
     if (section) setGround(nav, groundOf(section));
   };
   const requestUpdate = () => {
@@ -36,13 +41,13 @@ export function navTheme(nav: HTMLElement): void {
   update();
 }
 
-/** The section crossing the nav's horizontal centre line, if any. */
+/** The section crossing the pill row's horizontal centre line, if any. */
 function sectionUnder(
-  nav: HTMLElement,
+  pills: HTMLElement,
   sections: HTMLElement[],
 ): HTMLElement | undefined {
-  const navBox = nav.getBoundingClientRect();
-  const probe = navBox.top + navBox.height / 2;
+  const pillsBox = pills.getBoundingClientRect();
+  const probe = pillsBox.top + pillsBox.height / 2;
   return sections.find((section) => {
     const box = section.getBoundingClientRect();
     return box.top <= probe && box.bottom > probe;

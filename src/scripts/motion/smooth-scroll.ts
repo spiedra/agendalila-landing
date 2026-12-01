@@ -5,7 +5,8 @@
  * Lenis eases the page's scroll and is driven by GSAP's ticker, so Lenis and
  * every ScrollTrigger read the same frame. Without this module the browser's
  * own anchor jump (with `scroll-padding-top` clearing the fixed nav) still
- * works; this only makes the trip smooth and keeps focus where the link points.
+ * works; this makes the trip smooth, lands the section's top at the screen's
+ * top, and keeps focus where the link points.
  */
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -44,8 +45,12 @@ export function startSmoothScroll(): Lenis {
 }
 
 /**
- * Scroll to a same-page link's target through Lenis, below the fixed nav, then
- * record the hash and move focus there, as the browser's own jump would.
+ * Scroll to a same-page link's target through Lenis, then record the hash and
+ * move focus there, as the browser's own jump would.
+ *
+ * The target's top lands at the screen's top, under the nav, so the nav takes
+ * the target's ground rather than that of the section before it. Every in-page
+ * target is a section whose top padding clears the nav.
  */
 function routeAnchorClick(e: MouseEvent, lenis: Lenis): void {
   const isPlainClick =
@@ -63,7 +68,7 @@ function routeAnchorClick(e: MouseEvent, lenis: Lenis): void {
 
   e.preventDefault();
   lenis.scrollTo(target, {
-    offset: -clearanceBeyondScrollPadding(),
+    offset: rootScrollPadding(),
     duration: LINK_SCROLL_DURATION,
     easing: expoOut,
   });
@@ -72,19 +77,16 @@ function routeAnchorClick(e: MouseEvent, lenis: Lenis): void {
 }
 
 /**
- * How far below the root's `scroll-padding-top` the fixed nav reaches, in px.
- * Lenis already stops an element scroll short by that padding, so only the
- * rest is added: the target lands just below the nav as measured now, which
- * moves with the safe-area inset, and the CSS value stays the no-JS fallback.
+ * The root's `scroll-padding-top`, in px. Lenis stops an element scroll short
+ * by it; adding it back lands the target at the very top. The CSS value stays
+ * for the browser's own jumps: keyboard focus and the no-JS fallback.
  */
-function clearanceBeyondScrollPadding(): number {
-  const nav = document.querySelector("[data-ground]");
-  if (!nav) return 0;
-  const scrollPadding =
+function rootScrollPadding(): number {
+  return (
     Number.parseFloat(
       getComputedStyle(document.documentElement).scrollPaddingTop,
-    ) || 0;
-  return nav.getBoundingClientRect().bottom - scrollPadding;
+    ) || 0
+  );
 }
 
 /**
