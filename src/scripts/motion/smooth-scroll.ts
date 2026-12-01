@@ -89,11 +89,15 @@ function clearanceBeyondScrollPadding(): number {
 
 /**
  * Move keyboard and screen-reader focus to the link's target without letting
- * the browser jump there, so the next Tab continues from it.
+ * the browser jump there, so the next Tab continues from it. A target that is
+ * not focusable is made so with `tabindex="-1"` and marked
+ * `data-focus-target`, which `global.css` keeps from drawing a focus ring
+ * around a whole section that nobody can operate.
  */
 function focusTarget(target: HTMLElement): void {
   if (target.tabIndex < 0 && !target.hasAttribute("tabindex")) {
     target.setAttribute("tabindex", "-1");
+    target.setAttribute("data-focus-target", "");
   }
   target.focus({ preventScroll: true });
 }

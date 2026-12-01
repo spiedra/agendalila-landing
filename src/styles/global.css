@@ -221,6 +221,13 @@
     outline-color: var(--color-lime);
   }
 
+  /* A section an in-page link moved focus to (smooth-scroll.ts): focus lands
+     there for keyboard and screen-reader users, but a ring around a whole
+     section that cannot be operated is noise. Interactive elements keep theirs. */
+  [data-focus-target]:focus {
+    outline: none;
+  }
+
   /* Lenis smooth-scroll rules, copied from lenis/dist/lenis.css */
   html.lenis,
   html.lenis body {

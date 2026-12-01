@@ -3,8 +3,9 @@
  * are started, and the one place each section's motion module is switched on.
  *
  * Motion only enhances a page that is already complete. Under
- * `prefers-reduced-motion: reduce`, or if this bundle never loads, nothing here
- * runs and every section stays in its static, readable layout.
+ * `prefers-reduced-motion: reduce` no motion starts and every section stays in
+ * its static, readable layout; only the nav still follows the ground beneath
+ * it, a colour change. If this bundle never loads, the nav keeps its dark look.
  *
  * A section opts into motion with a `data-motion="<name>"` attribute on the
  * element its module animates. A module joins by one import and one entry in
@@ -38,17 +39,17 @@ type SectionModule = (lenis: Lenis) => void;
 const SECTION_MODULES: ReadonlyArray<readonly [MotionName, SectionModule]> = [];
 
 /**
- * Start the page's motion, once, from the document shell. Does nothing when
- * the visitor asks for reduced motion.
+ * Start the page's motion, once, from the document shell. Under reduced motion
+ * only the nav's ground switching runs, since it changes colour, not position.
  */
 export function initMotion(): void {
+  const nav = document.querySelector<HTMLElement>("[data-ground]");
+  if (nav) navTheme(nav);
+
   if (prefersReducedMotion()) return;
 
   gsap.registerPlugin(ScrollTrigger);
   const lenis = startSmoothScroll();
-
-  const nav = document.querySelector<HTMLElement>("[data-ground]");
-  if (nav) navTheme(nav);
 
   for (const [name, start] of SECTION_MODULES) {
     if (hasMotion(name)) start(lenis);
