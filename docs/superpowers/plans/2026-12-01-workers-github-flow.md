@@ -276,6 +276,13 @@ the next step without the owner's yes. Order is the spec's § 5.
 
 **A. Before the workflow pull request merges**
 
+0. **Pages previews off, before the branch is pushed.** Pages project → Settings →
+   Build → Branch control → *Preview branches* → **None**. The Pages Preview
+   environment binds the prod D1 database, so a preview build of this branch could
+   write to the real `leads` table, and the rules no longer promise per-branch
+   previews. Production branch deployments stay on until step 7. Verify: the owner
+   confirms the setting; once the branch is pushed, Pages → Deployments lists no
+   preview build of it.
 1. **Cloudflare token** (My Profile → API Tokens → Create Token → Custom): name
    `github-agendalila-landing-deploy`; account = the AgendaLila account only;
    permissions *Account → Workers Scripts → Edit* and *Account → Account Settings →
@@ -289,19 +296,30 @@ the next step without the owner's yes. Order is the spec's § 5.
    repos/spiedra/agendalila-landing/environments --jq '.environments[] | {name,
    deployment_branch_policy}'` shows both with `custom_branch_policies: true`, and
    `gh api repos/spiedra/agendalila-landing/environments/dev/deployment-branch-policies
-   --jq '.branch_policies[].name'` prints `master` (same for `prod`).
+   --jq '.branch_policies[].name'` prints `master` (same for `prod`); `gh api
+   repos/spiedra/agendalila-landing/environments/<env> --jq .can_admins_bypass` is
+   `false` for `dev` and for `prod`; `gh secret list -R spiedra/agendalila-landing`
+   prints nothing (no repository-level secrets).
 
 **B. After it merges**
 
-3. **Dev comes up:** the merge runs Deploy dev, which creates `agendalila-landing-dev`.
+3. **Pages production survived the merge, and dev comes up.** First, Pages: Pages →
+   Deployments shows the merge commit's production build succeeded; `curl -sI
+   https://agendalila.com/` is 200; a test lead lands in `agendalila-leads` (then
+   delete that row: `DELETE FROM leads WHERE id = '<id>'`). Then dev: the merge runs
+   Deploy dev, which creates `agendalila-landing-dev`.
    Owner: Workers & Pages → `agendalila-landing-dev` → Settings → Domains & Routes →
    `workers.dev` → enable Cloudflare Access, with a policy allowing the owner's email;
    then `npx wrangler secret put RESEND_API_KEY --env dev`; then Actions → Deploy dev →
    Run workflow (re-tags dev after the secret change). Verify: unauthenticated `curl
-   -sI <dev url>` is a redirect to Cloudflare Access (not 200); `npx wrangler
-   deployments status --env dev --json` shows one version at 100% tagged with
-   `master`'s SHA; a test lead on dev appears in `npx wrangler d1 execute
-   agendalila-leads-dev --remote --command "SELECT count(*) FROM leads"`.
+   -sI <dev url>` is a redirect to Cloudflare Access (not 200); Deploy dev's log
+   prints no version Preview URL, and if one appears, `curl -sI` of it does not
+   answer 200 (expect 404, Preview URLs disabled); `npx wrangler deployments status
+   --env dev --json` shows one version at 100%, and `npx wrangler versions view <id>
+   --env dev --json | jq '.annotations["workers/tag"]'` is `master`'s SHA (the
+   deployment status does not show the tag); a test lead on dev appears in `npx
+   wrangler d1 execute agendalila-leads-dev --remote --env dev --command "SELECT
+   count(*) FROM leads"`.
 4. **Ruleset and merge settings** (the check `ci` has now run once). Settings → Rules →
    Rulesets → New branch ruleset: name `master`; enforcement *Active*; bypass list
    empty; target *Include default branch*; rules *Restrict deletions*, *Block force
@@ -324,9 +342,11 @@ the next step without the owner's yes. Order is the spec's § 5.
    `agendalila.com` from the Pages project's Custom Domains; delete its DNS record;
    add it to `agendalila-landing-prod` (Settings → Domains & Routes → Add → Custom
    Domain). Verify: `curl -sI https://agendalila.com/` 200 from the Worker (response
-   headers no longer Pages'), `/privacidad` 307 → `/privacidad/`, `/no-such-page` 404;
+   headers no longer Pages'), `/privacidad` 307 → `/privacidad/`, `/no-such-page` 404
+   (Cloudflare's plain 404 until the rebrand adds `404.html`);
    a real test lead lands in `agendalila-leads`. Rollback: remove the Custom Domain,
    re-add the domain to Pages.
 7. **Retire Pages:** Pages project → Settings → Build → Branch control: *Enable
-   automatic production branch deployments* off, preview branches *None*. Delete the
+   automatic production branch deployments* off (preview branches are *None* since
+   step 0). Delete the
    project after 30 days; revoke its Resend key then.
