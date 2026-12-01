@@ -36,7 +36,10 @@ const PINNED_QUERY = PIN_ROOM.map(
   ({ minWidth, minHeight }) =>
     `(min-width: ${minWidth}px) and (min-height: ${minHeight}px)`,
 ).join(", ");
-/** Scroll per feature while pinned, in % of the viewport's height. */
+/**
+ * Scroll from one feature's step to the next while pinned, in % of the
+ * viewport's height.
+ */
 const STEP_LENGTH_PERCENT = 90;
 /** Seconds the snap to the nearest step takes, once scrolling stops. */
 const SNAP_DURATION = 0.6;
@@ -155,10 +158,16 @@ function pinStory(
   const pin = ScrollTrigger.create({
     trigger: stage,
     start: "top top",
-    end: `+=${count * STEP_LENGTH_PERCENT}%`,
+    end: `+=${lastStep * STEP_LENGTH_PERCENT}%`,
     pin: true,
+    // Snap to the nearest step, whichever way the scroll was last moving and
+    // however fast: under Lenis the sampled direction and velocity come from
+    // its easing tail, and trusting them can send a gesture that stops almost
+    // on the next step back to the one it left.
     snap: {
       snapTo: 1 / lastStep,
+      directional: false,
+      inertia: false,
       duration: SNAP_DURATION,
       ease: "expo.out",
     },
