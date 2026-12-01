@@ -97,6 +97,18 @@ export function playIntro(lenis: Lenis): Promise<void> {
   });
 }
 
+/**
+ * Uncover the page without playing the intro, for a bundle that arrived too
+ * late for it: the head script's cover goes at once, rather than at its
+ * failsafe.
+ *
+ * @returns an already resolved promise, the same contract as `playIntro`'s
+ */
+export function skipIntro(): Promise<void> {
+  document.documentElement.classList.remove(PENDING_CLASS);
+  return Promise.resolve();
+}
+
 /** The overlay's parts, as the timeline animates them. */
 interface Overlay {
   element: HTMLElement;

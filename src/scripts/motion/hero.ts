@@ -11,8 +11,10 @@
  * the violet glow swells.
  *
  * The hero is complete without this module: it alone hides anything, and only
- * when it runs, which the motion entry point skips under reduced motion. The
- * hooks are the `data-hero-*` attributes in `Hero.astro`.
+ * when it runs, which the motion entry point skips under reduced motion. When
+ * the bundle runs too late to replay a hero the visitor has already seen, the
+ * entry point starts only the exit (`heroScrollMotion`). The hooks are the
+ * `data-hero-*` attributes in `Hero.astro`.
  */
 import { gsap } from "gsap";
 
@@ -32,7 +34,7 @@ const GLOW_SWELL = 1.35;
  *   the hero to enter; already resolved when no intro plays
  */
 export function heroMotion(intro: Promise<void>): void {
-  const section = document.querySelector<HTMLElement>('[data-motion="hero"]');
+  const section = heroSection();
   if (!section) return;
 
   const parts = {
@@ -63,6 +65,19 @@ export function heroMotion(intro: Promise<void>): void {
   });
 
   scrubExit(section);
+}
+
+/**
+ * Scrub only the hero's exit to scroll, leaving the painted hero as it is: for
+ * a bundle that runs after the visitor has already seen the hero.
+ */
+export function heroScrollMotion(): void {
+  const section = heroSection();
+  if (section) scrubExit(section);
+}
+
+function heroSection(): HTMLElement | null {
+  return document.querySelector<HTMLElement>('[data-motion="hero"]');
 }
 
 /** Drift the phone up and swell the glow as the hero scrolls out of view. */
