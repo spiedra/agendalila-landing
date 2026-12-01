@@ -1,12 +1,14 @@
-// Cloudflare Pages Function — POST /api/request-invite
+// Pages-Functions route — POST /api/request-invite
 //
 // Saves an invite request (lead) to D1 and notifies the team via Resend.
-// This runs on Pages, not in the Astro static build, so it stays plain JS
-// (no type deps) — Cloudflare provides the runtime + binding types at deploy.
+// This runs in the Worker, compiled into its script by `npm run build:worker`,
+// not in the Astro static build, so it stays plain JS (no type deps) —
+// Cloudflare provides the runtime + binding types at deploy.
 //
-// Requires (set in the Pages project → Settings):
-//   - D1 binding named `DB`  (table `leads`, see /schema.sql)
-//   - secret `RESEND_API_KEY`
+// Requires, on each Worker (prod and dev):
+//   - D1 binding named `DB`, declared in /wrangler.jsonc (table `leads`, see
+//     /schema.sql)
+//   - Worker secret `RESEND_API_KEY`
 //   - optional vars `LEAD_NOTIFY_TO` and `LEAD_NOTIFY_FROM`, whose defaults
 //     are set where the email is sent. The sender must be on a
 //     Resend-verified domain.

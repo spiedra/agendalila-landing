@@ -6,6 +6,7 @@
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
+    "build:worker": "astro build && wrangler pages functions build --outdir=.worker",
     "preview": "astro preview",
     "format": "prettier --write \"src/**/*.{astro,ts,css}\"",
     "format:check": "prettier --check \"src/**/*.{astro,ts,css}\"",

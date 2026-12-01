@@ -1,10 +1,10 @@
 -- D1 schema for the AgendaLila landing invite-request form.
 --
--- Create the database once:
---   npx wrangler d1 create agendalila-leads
--- then bind it to the Pages project as `DB` (Settings → Functions → D1 bindings,
--- for BOTH Production and Preview), and apply this schema:
+-- Two databases hold it: `agendalila-leads` (the prod Worker) and
+-- `agendalila-leads-dev` (the dev Worker), each bound as `DB` in wrangler.jsonc.
+-- Apply this schema to both:
 --   npx wrangler d1 execute agendalila-leads --remote --file=./schema.sql
+--   npx wrangler d1 execute agendalila-leads-dev --remote --file=./schema.sql
 
 CREATE TABLE IF NOT EXISTS leads (
   id          TEXT PRIMARY KEY,

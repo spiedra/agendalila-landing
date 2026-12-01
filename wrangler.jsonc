@@ -1,0 +1,54 @@
+// Cloudflare configuration for the two Workers that serve the AgendaLila landing:
+// the Astro build (`dist/`) as static assets, plus the compiled `functions/`
+// folder (`npm run build:worker` → `.worker/index.js`) for POST
+// /api/request-invite.
+//
+//   - Top level = prod: Worker `agendalila-landing-prod`, no workers.dev URL;
+//     the Custom Domain agendalila.com is attached in the dashboard, never by a
+//     deploy. D1 `DB` → `agendalila-leads`.
+//   - `env.dev` = dev: Worker `agendalila-landing-dev`, on its workers.dev URL
+//     (kept private by Cloudflare Access, set in the dashboard). D1 `DB` →
+//     `agendalila-leads-dev`.
+//
+// Secrets are not here: each Worker holds its own `RESEND_API_KEY` as a Worker
+// secret. Keys that Wrangler does not inherit into an environment
+// (`d1_databases`, `vars`) are repeated in `env.dev`.
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "agendalila-landing-prod",
+  // The login can see more than one account; this is the one holding the D1
+  // databases.
+  "account_id": "3e7335746b2004d01df40c57db7916c2",
+  "main": ".worker/index.js",
+  "compatibility_date": "2026-05-26",
+  "workers_dev": false,
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    // Unknown paths answer 404 with the site's `404.html`, not `index.html`.
+    "not_found_handling": "404-page",
+  },
+  "observability": { "enabled": true },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "agendalila-leads",
+      "database_id": "decc2036-8a04-41de-978b-001921a64e28",
+    },
+  ],
+  "env": {
+    "dev": {
+      // Set explicitly: Wrangler would otherwise name it
+      // `agendalila-landing-prod-dev`.
+      "name": "agendalila-landing-dev",
+      "workers_dev": true,
+      "d1_databases": [
+        {
+          "binding": "DB",
+          "database_name": "agendalila-leads-dev",
+          "database_id": "ee839120-ab22-4011-984d-ef9a165cbb96",
+        },
+      ],
+    },
+  },
+}

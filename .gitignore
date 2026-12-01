@@ -25,3 +25,7 @@ version*.png
 
 # Misc / stray
 logs.txt
+
+# Wrangler: the compiled function bundle and local state (dry-run output, local D1)
+.worker/
+.wrangler/
