@@ -1,0 +1,70 @@
+---
+/**
+ * The "page not found" screen. Astro writes it to `dist/404.html`, which both
+ * Workers serve with a 404 status for any URL the site doesn't have
+ * (`assets.not_found_handling` in `wrangler.jsonc`). It sits on navy with the
+ * hero's violet glow, so a wrong link still lands inside the brand, and offers
+ * the site's one call to action beside the way home. Static: no scroll motion.
+ */
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Nav from "../components/Nav.astro";
+import Footer from "../components/Footer.astro";
+import Eyebrow from "../components/Eyebrow.astro";
+import { notFound } from "../data/not-found";
+import { site } from "../data/site";
+
+const glow =
+  "pointer-events-none absolute rounded-full bg-radial to-transparent blur-[70px]";
+---
+
+<BaseLayout title={notFound.pageTitle}>
+  <Nav />
+  <main>
+    <section
+      id="no-encontrada"
+      data-nav="dark"
+      aria-labelledby="not-found-heading"
+      class="relative overflow-hidden bg-navy pt-[140px] pb-[clamp(72px,10vw,140px)] text-white"
+    >
+      <div
+        aria-hidden="true"
+        class:list={[
+          glow,
+          "-top-[10vw] -right-[14vw] size-[62vw] max-h-[900px] max-w-[900px] from-violet to-66% opacity-90",
+        ]}
+      >
+      </div>
+
+      <div class="relative mx-auto max-w-[1440px] px-[max(5vw,16px)]">
+        <Eyebrow>{notFound.eyebrow}</Eyebrow>
+        <h1
+          id="not-found-heading"
+          class="mt-5 max-w-[14em] text-[clamp(40px,6.4vw,88px)] leading-none font-semibold tracking-[-0.035em] text-white"
+        >
+          {notFound.title}
+        </h1>
+        <p
+          class="mt-6 max-w-[34em] text-[clamp(17px,1.5vw,20px)] font-light text-white/85"
+        >
+          {notFound.lede}
+        </p>
+
+        <div class="mt-8 flex flex-wrap gap-3">
+          <a
+            href={notFound.home.href}
+            class="inline-flex min-h-12 items-center rounded-full bg-lime px-6 text-base font-semibold text-navy transition-transform duration-500 ease-brand hover:-translate-y-0.5"
+          >
+            {notFound.home.label}
+          </a>
+          <a
+            href={site.cta.href}
+            class="inline-flex min-h-12 items-center rounded-full px-6 text-base font-semibold text-white shadow-outline transition-transform duration-500 ease-brand hover:-translate-y-0.5"
+          >
+            {site.cta.label}
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+  <Footer />
+</BaseLayout>
