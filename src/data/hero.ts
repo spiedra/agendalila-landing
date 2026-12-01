@@ -6,7 +6,7 @@
 // `rubros` names them for the strip below the hero.
 
 export const hero = {
-  eyebrow: "Software de citas y CRM · Costa Rica",
+  eyebrow: "Software de citas y CRM",
   headingLead: ["Tu agenda, tu equipo", "y tus clientes"],
   headingAccent: "en un solo lugar",
   lede: "AgendaLila es la plataforma que reemplaza tu cuaderno y los chats de WhatsApp. Hecha por una esteticista que sabe lo que es manejar un estudio de verdad.",

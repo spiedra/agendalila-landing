@@ -8,5 +8,5 @@ export const notFound = {
   title: "Esta página no existe.",
   lede: "Puede que el enlace esté viejo o mal escrito. Lo que buscás seguramente está en el inicio.",
   home: { label: "Volver al inicio", href: "/" },
-  pageTitle: "Página no encontrada — AgendaLila",
+  pageTitle: "Página no encontrada | AgendaLila",
 } as const;

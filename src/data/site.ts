@@ -9,7 +9,7 @@ export interface NavLink {
 export const site = {
   name: "AgendaLila",
   tagline:
-    "Software de citas y CRM para negocios de servicios — hecho por una esteticista que vive el problema.",
+    "Software de citas y CRM para negocios de servicios, hecho por una esteticista que vive el problema.",
   email: "info@agendalila.com",
 
   // Primary CTA — invitation-only, used across the page. `short` is the same
