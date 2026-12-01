@@ -23,7 +23,9 @@ import HeroAgendaMock from "./feature-mocks/HeroAgendaMock.astro";
 const glow =
   "pointer-events-none absolute rounded-full bg-radial to-transparent blur-[70px]";
 // Each line clips its own text, so the text can rise into view from below it.
-const line = "block overflow-hidden pb-[0.06em]";
+// The padding clears Outfit's descenders at `leading-none`; the negative
+// margin gives the extra back, so the lines keep their spacing.
+const line = "-mb-[0.08em] block overflow-hidden pb-[0.14em]";
 ---
 
 <section
