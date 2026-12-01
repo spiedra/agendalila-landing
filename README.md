@@ -10,6 +10,8 @@ Invitation-only product → the landing's job is to tell the story and capture a
 - **[Tailwind CSS](https://tailwindcss.com/)** — via `@tailwindcss/vite`
 - **[@astrojs/sitemap](https://docs.astro.build/en/guides/integrations-guide/sitemap/)**
 - **[Cloudflare Pages](https://pages.cloudflare.com/)** — hosting, previews and the request form's function
+- **[GSAP](https://gsap.com/)** — with ScrollTrigger, scroll-driven motion ([ADR 0001](docs/adr/0001-rebrand-and-scroll-motion.md))
+- **[Lenis](https://lenis.darkroom.engineering/)** — smooth scrolling ([ADR 0001](docs/adr/0001-rebrand-and-scroll-motion.md))
 - **TypeScript** — strict
 
 Versions: `package.json`.
