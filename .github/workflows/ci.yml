@@ -58,3 +58,4 @@ jobs:
         run: |
           bash scripts/tests/deploy-version.test.sh
           bash scripts/tests/promote-version.test.sh
+          bash scripts/tests/check-forward-only.test.sh

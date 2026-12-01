@@ -47,7 +47,7 @@ Both Workers live in the Cloudflare account whose id, `3e7335746b2004d01df40c57d
 5. **Dev deploys by itself**, as a Worker version tagged with the commit SHA. Check the change on dev.
 6. **Promote to prod:** Actions → **Deploy prod** → _Run workflow_ on `master`. It:
    - reads the commit dev serves, and refuses unless one SHA-tagged version serves 100% of dev;
-   - refuses if that commit is not on `master`;
+   - refuses if that commit is not on `master`, or is not `landing-prod`'s commit or a descendant of it: a promotion only moves prod forward;
    - rebuilds that commit and deploys it to `agendalila-landing-prod`;
    - moves the Git tag `landing-prod` to it.
 
@@ -58,7 +58,8 @@ Both Workers live in the Cloudflare account whose id, `3e7335746b2004d01df40c57d
 - **What does prod run?** `git log -1 landing-prod`, after `git fetch origin --force --tags` (Deploy prod moves the tag, and Git does not update a moved tag without `--force`).
 - **What would the next promotion ship?** `git log landing-prod..master`.
 - **Deploy prod refuses with "carries no commit SHA tag".** Dev serves a version that did not come from Deploy dev, as a secret change, a dashboard rollback or a deploy by hand leaves, and Deploy prod promotes only a tagged one. Re-run **Deploy dev** on `master`, then promote.
-- **Roll prod back.** Revert the bad commit on `master` through a pull request. Dev deploys the revert; check it there, then run **Deploy prod**. A dashboard rollback is for an emergency only: the next promotion overrides it.
+- **Roll prod back.** Revert the bad commit on `master` through a pull request. Dev deploys the revert; check it there, then run **Deploy prod**. A promotion only moves forward, so re-running an older Deploy dev or Deploy prod is refused rather than rolling back. A dashboard rollback is for an emergency only: the next promotion overrides it.
+- **Deploy prod deployed but the tag job failed.** Prod serves the commit and `landing-prod` still names the previous one. Open that run and choose **Re-run failed jobs**: the tag job moves the tag to the commit the run promoted.
 - **Never deploy by hand.** No `wrangler deploy` or `wrangler versions deploy` against either Worker: it skips review and dev, and leaves the Worker serving an untagged version.
 
 ### Secrets and keys

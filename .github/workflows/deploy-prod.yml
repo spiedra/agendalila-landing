@@ -4,10 +4,12 @@ name: Deploy prod
 # served on agendalila.com). Run by hand, from master only. Steps: refuse any
 # other ref, read which commit dev serves (promote-version.sh, as on master,
 # refuses unless one SHA-tagged version serves 100%), prove that commit is on
-# master, check it out, build it and deploy it at 100% with deploy-version.sh
-# as it is at that commit. The `tag` job then moves the Git tag `landing-prod`
-# to that commit, so `git log landing-prod` is what prod runs and
-# `git log landing-prod..master` is what the next promotion would ship.
+# master and not behind the tag `landing-prod` (check-forward-only.sh: a
+# promotion only moves forward), check it out, build it and deploy it at 100%
+# with deploy-version.sh as it is at that commit. The `tag` job repeats the
+# forward-only check, then moves the Git tag `landing-prod` to that commit,
+# so `git log landing-prod` is what prod runs and `git log landing-prod..master`
+# is what the next promotion would ship.
 on:
   workflow_dispatch:
 
@@ -46,6 +48,8 @@ jobs:
             exit 1
           fi
 
+      # fetch-depth 0 fetches every branch and tag, landing-prod included:
+      # the forward-only check reads it.
       - name: Checkout master
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
         with:
@@ -83,6 +87,11 @@ jobs:
             exit 1
           fi
 
+      - name: Check the promotion moves prod forward
+        env:
+          SHA: ${{ steps.dev.outputs.sha }}
+        run: bash scripts/check-forward-only.sh "$SHA"
+
       - name: Check out the commit dev runs
         env:
           SHA: ${{ steps.dev.outputs.sha }}
@@ -108,6 +117,20 @@ jobs:
     permissions:
       contents: write
     steps:
+      # Full history and tags, read by the forward-only check.
+      - name: Checkout master
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      # Again here, on the tag as it is now: a re-run of an old run's tag job
+      # must not move landing-prod behind what prod runs.
+      - name: Check the tag moves forward
+        env:
+          SHA: ${{ needs.promote.outputs.sha }}
+        run: bash scripts/check-forward-only.sh "$SHA"
+
       - name: Point landing-prod at the promoted commit
         env:
           GH_TOKEN: ${{ github.token }}
@@ -115,7 +138,7 @@ jobs:
           SHA: ${{ needs.promote.outputs.sha }}
         run: |
           set -euo pipefail
-          if gh api "repos/${REPO}/git/refs/tags/landing-prod" > /dev/null 2>&1; then
+          if gh api "repos/${REPO}/git/ref/tags/landing-prod" > /dev/null 2>&1; then
             gh api -X PATCH "repos/${REPO}/git/refs/tags/landing-prod" -f sha="$SHA" -F force=true > /dev/null
           else
             gh api -X POST "repos/${REPO}/git/refs" -f ref=refs/tags/landing-prod -f sha="$SHA" > /dev/null
