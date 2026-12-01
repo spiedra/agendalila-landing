@@ -1,35 +1,44 @@
 ---
+/**
+ * The questions owners ask before requesting an invitation, on mist: a
+ * left-aligned section head, then a ruled list of native `<details>`. Each
+ * question is a `<summary>`, so keyboard behaviour (Tab, Enter, Space) and the
+ * accessible name come from the browser. No scroll motion.
+ *
+ * The `name` attribute groups the items so opening one closes the others, and
+ * the first starts open so the page never shows an all-closed list. The violet
+ * "+" turns into an "x" on `[open]` with a transform transition, which the
+ * global reduced-motion reset shortens.
+ */
 import SectionHead from "./SectionHead.astro";
 import { faqHead, faqs } from "../data/faq";
 ---
 
-{
-  /* Native <details> accordion — accessible, no JS. `name` makes it exclusive
-    (one open at a time); the first is open by default. */
-}
-<section id="faq" data-nav="light" class="bg-lilac-50 px-6 py-20">
-  <div class="mx-auto max-w-[1140px]">
+<section id="faq" data-nav="light" class="bg-mist text-navy">
+  <div
+    class="mx-auto max-w-[1440px] px-[max(5vw,16px)] py-[clamp(96px,14vw,200px)]"
+  >
     <SectionHead eyebrow={faqHead.eyebrow} title={faqHead.title} />
-    <div class="mx-auto flex max-w-[760px] flex-col gap-3">
+    <div class="max-w-[56rem] border-t border-navy/15">
       {
         faqs.map((f, i) => (
           <details
             name="faq"
             open={i === 0}
-            class="faq-item rounded-2xl bg-white shadow-[var(--shadow-xs)] transition-shadow hover:shadow-[var(--shadow-sm)]"
+            class="faq-item border-b border-navy/15"
           >
-            <summary class="flex min-h-[44px] cursor-pointer items-center justify-between gap-2.5 px-[22px] py-[18px] text-[15px] font-semibold text-lilac-900">
+            <summary class="flex min-h-[44px] cursor-pointer items-center justify-between gap-6 py-6 text-[clamp(20px,2.2vw,28px)] leading-[1.2] font-semibold tracking-[-0.02em] text-navy">
               <span>{f.q}</span>
               <span
-                class="plus shrink-0 text-[22px] leading-none text-lilac-700 transition-transform duration-200"
+                class="plus shrink-0 text-[clamp(32px,3vw,40px)] leading-none font-normal text-violet transition-transform duration-[600ms] ease-[cubic-bezier(.19,1,.22,1)]"
                 aria-hidden="true"
               >
                 +
               </span>
             </summary>
-            <div class="px-[22px] pb-[18px] text-sm leading-[1.7] text-lilac-800">
+            <p class="max-w-[40em] pr-12 pb-8 text-[17px] leading-[1.55] text-navy/80">
               {f.a}
-            </div>
+            </p>
           </details>
         ))
       }
@@ -38,14 +47,14 @@ import { faqHead, faqs } from "../data/faq";
 </section>
 
 <style>
-  /* Hide the native disclosure marker; we use our own "+" */
+  /* Hide the native disclosure marker; the "+" replaces it. */
   .faq-item > summary {
     list-style: none;
   }
   .faq-item > summary::-webkit-details-marker {
     display: none;
   }
-  /* Rotate the "+" into an "×" when open */
+  /* Turn the "+" into an "x" while the item is open. */
   .faq-item[open] > summary .plus {
     transform: rotate(45deg);
   }
