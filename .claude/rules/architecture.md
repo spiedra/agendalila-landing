@@ -18,7 +18,8 @@ topics: naming → `clean-code.md`, styling → `frontend.md`, errors and logs �
 
 Every page is prerendered HTML. No server rendering, no UI framework, no `client:*`
 hydration. Interactivity is a small vanilla `<script>` inside the component that
-needs it, and the content works without it.
+needs it, and the content works without it. The one exception is the page-wide
+motion module, which only enhances a page that is already complete.
 
 ## Layers
 
@@ -28,6 +29,8 @@ needs it, and the content works without it.
 | `src/components/`              | One component per page section, and the shared primitives repeated patterns are built from. `feature-mocks/` holds the product illustrations, the only components with copy inline. |
 | `src/layouts/BaseLayout.astro` | The document shell: `<head>`, meta, Open Graph, JSON-LD.                                                                                                                            |
 | `src/pages/`                   | Routes, composing sections. No logic.                                                                                                                                               |
+| `src/scripts/motion/`          | Page-wide scroll motion: smooth scroll, the intro, pinning, scrubbed reveals. Enhancement only; the page is complete without it.                                                    |
+| `src/assets/logos/`            | Logo SVGs the components inline.                                                                                                                                                    |
 | `src/styles/global.css`        | Design tokens and base styles.                                                                                                                                                      |
 | `functions/`                   | Cloudflare Pages Functions, the only server code. Plain JS without npm dependencies; `astro dev` does not run them.                                                                 |
 | `public/`                      | Static assets, served as-is.                                                                                                                                                        |
@@ -48,3 +51,7 @@ three together, with a D1 migration, and mark the commit `BREAKING CHANGE`
 
 No npm dependency or third-party script is added without the user's approval. The
 platform and the existing stack come first.
+
+Approved: `gsap` (with ScrollTrigger) and `lenis`, for the scroll motion, bundled from
+npm and never loaded from a CDN. The reasoning is in
+[ADR 0001](../../docs/adr/0001-rebrand-and-scroll-motion.md).

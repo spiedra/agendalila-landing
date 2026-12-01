@@ -15,7 +15,8 @@ What the site says, and how it says it. Siblings own their topics: where copy li
 
 - Visitor-facing copy is Spanish with Costa Rican voseo (solicitá, mirá, contanos),
   addressed to the business owner, and gender-neutral (personas, tu equipo, tu
-  agenda). "Clienta" appears only inside product-mock UI.
+  agenda). "Clienta" appears only inside product-mock UI, and in the founder's
+  first-person story, where she describes her own studio.
 - Write the way Estefanía talks, then read it aloud. Plain beats clever.
 - No AI or brochure tells: jargon as nouns (voseo, win-back, superficies), hype,
   clever paradoxes, chains of em-dashes, off-brand slang. Money is "plata", never
