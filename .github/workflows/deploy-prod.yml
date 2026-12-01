@@ -10,6 +10,12 @@ name: Deploy prod
 # forward-only check, then moves the Git tag `landing-prod` to that commit,
 # so `git log landing-prod` is what prod runs and `git log landing-prod..master`
 # is what the next promotion would ship.
+#
+# The ref check is a clear early refusal, not the barrier: the `prod`
+# Environment releases CLOUDFLARE_API_TOKEN only to master, which is what stops
+# a run from any other branch, even one that edits this file. Node is set up
+# from master's `.node-version`, before the promoted commit is checked out, so
+# the promoted commit builds with master's Node version.
 on:
   workflow_dispatch:
 
@@ -73,7 +79,12 @@ jobs:
         run: |
           set -euo pipefail
           npx wrangler deployments status --env dev --json > "$STATUS"
-          npx wrangler versions view "$(jq -r '.versions[0].version_id' "$STATUS")" --env dev --json > "$VIEW"
+          version_id="$(jq -r '.versions[0].version_id // empty' "$STATUS")"
+          if [ -z "$version_id" ]; then
+            echo "::error::dev serves no version; run Deploy dev on master, then promote"
+            exit 1
+          fi
+          npx wrangler versions view "$version_id" --env dev --json > "$VIEW"
           sha="$(bash scripts/promote-version.sh "$STATUS" "$VIEW")"
           echo "dev runs commit ${sha}"
           echo "sha=${sha}" >> "$GITHUB_OUTPUT"
