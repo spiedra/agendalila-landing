@@ -16,6 +16,7 @@ import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import type Lenis from "lenis";
 import { startSmoothScroll } from "./smooth-scroll";
+import { navTheme } from "./nav-theme";
 
 /** The `data-motion` names a section can carry, one per motion module. */
 export type MotionName =
@@ -45,6 +46,9 @@ export function initMotion(): void {
 
   gsap.registerPlugin(ScrollTrigger);
   const lenis = startSmoothScroll();
+
+  const nav = document.querySelector<HTMLElement>("[data-ground]");
+  if (nav) navTheme(nav);
 
   for (const [name, start] of SECTION_MODULES) {
     if (hasMotion(name)) start(lenis);

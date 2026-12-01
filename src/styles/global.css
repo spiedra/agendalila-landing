@@ -119,6 +119,11 @@
   --brand-soft: var(--color-lilac-150);
   --brand-decor: var(--color-lilac-500); /* decoration ONLY */
 
+  /* Logotype inks (Logo.astro). Set on :root so any ancestor can recolour the
+     logo for its ground and the SVG inherits it. */
+  --logo-ink: var(--color-navy);
+  --logo-accent: var(--color-lilac);
+
   /* Borders */
   --border-default: var(--color-lilac-200);
   --border-strong: var(--color-lilac-300);
@@ -211,7 +216,8 @@
     border-radius: 4px;
   }
 
-  [data-nav="dark"] :focus-visible {
+  [data-nav="dark"] :focus-visible,
+  [data-ground="dark"] :focus-visible {
     outline-color: var(--color-lime);
   }
 
