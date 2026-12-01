@@ -1,0 +1,9 @@
+{
+  "id": "e560cca9-d818-4293-a5a2-0e9d5178e8ca",
+  "source": "wrangler",
+  "strategy": "percentage",
+  "versions": {
+    "version_id": "11111111-2222-3333-4444-555555555555",
+    "percentage": 100
+  }
+}

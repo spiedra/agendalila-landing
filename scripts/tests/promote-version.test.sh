@@ -49,6 +49,32 @@ refused refuses_gradual_split
 [[ "$ERR" == *"gradual deployment"* ]] || fail "split: unexpected reason: ${ERR}"
 echo "ok - refuses_gradual_split"
 
+# --- refuses_one_version_below_100_percent ---
+run "${fixtures}/deployments-status-partial.json" "${fixtures}/version-view.json"
+refused refuses_one_version_below_100_percent
+[[ "$ERR" == *"serves 90%, not 100%"* ]] || fail "partial: unexpected reason: ${ERR}"
+echo "ok - refuses_one_version_below_100_percent"
+
+# --- refuses_invalid_version_id ---
+run "${fixtures}/deployments-status-bad-id.json" "${fixtures}/version-view.json"
+refused refuses_invalid_version_id
+[[ "$ERR" == *"no valid version id (got 'not-a-version-id')"* ]] \
+  || fail "invalid id: unexpected reason: ${ERR}"
+echo "ok - refuses_invalid_version_id"
+
+# --- refuses_versions_that_are_not_a_list ---
+run "${fixtures}/deployments-status-no-list.json" "${fixtures}/version-view.json"
+refused refuses_versions_that_are_not_a_list
+[[ "$ERR" == *"no versions list"* ]] || fail "no list: unexpected reason: ${ERR}"
+echo "ok - refuses_versions_that_are_not_a_list"
+
+# --- refuses_short_sha_tag ---
+run "${fixtures}/deployments-status.json" "${fixtures}/version-view-short-tag.json"
+refused refuses_short_sha_tag
+[[ "$ERR" == *"carries no commit SHA tag (got '0123456')"* ]] \
+  || fail "short tag: unexpected reason: ${ERR}"
+echo "ok - refuses_short_sha_tag"
+
 # --- refuses_view_of_another_version ---
 run "${fixtures}/deployments-status.json" "${fixtures}/version-view-other.json"
 refused refuses_view_of_another_version
