@@ -10,7 +10,7 @@ What the site reports when something fails, and what it never collects. Siblings
 their topics: error handling in code → `clean-code.md`, structure →
 `architecture.md`.
 
-## Server (Pages Functions)
+## Server (the Worker)
 
 - Never swallow an error. Every `catch` either returns an error response or logs
   `console.error("[<function>] <what failed>", context)`.
@@ -21,7 +21,8 @@ their topics: error handling in code → `clean-code.md`, structure →
   request, 422 invalid input, 500 server failure.
 - Logs never contain personal data: no names, phone numbers, emails or form contents.
   Log statuses, error messages and IDs.
-- Where the logs are read: `README.md` § Operations.
+- The function runs inside the Worker. Where its logs are read (`wrangler tail`,
+  Workers Observability): `README.md` § Operations.
 
 ## Browser
 

@@ -2,9 +2,10 @@ import { defineConfig } from "astro/config";
 import tailwindcss from "@tailwindcss/vite";
 import sitemap from "@astrojs/sitemap";
 
-// Static marketing landing for AgendaLila (the SaaS), deployed on Cloudflare
-// Pages (auto-deploy on push to master). Mirrors the amorelila-landing setup:
-// Astro static + Tailwind v4 via the Vite plugin + sitemap.
+// Static marketing landing for AgendaLila (the SaaS), served as the static
+// assets of two Cloudflare Workers (see wrangler.jsonc). Mirrors the
+// amorelila-landing setup: Astro static + Tailwind v4 via the Vite plugin +
+// sitemap.
 export default defineConfig({
   output: "static",
   site: "https://agendalila.com",

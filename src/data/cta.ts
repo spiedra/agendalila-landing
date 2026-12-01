@@ -1,8 +1,8 @@
 // Final CTA — the "Solicitá tu invitación" request form. Copy + option lists
 // live here; the field layout is bespoke in FinalCta.astro.
 // The form POSTs to /api/request-invite (functions/api/request-invite.js →
-// D1 `leads` + Resend). For it to actually save/notify, the Pages project
-// needs the `DB` D1 binding + `RESEND_API_KEY` secret (see schema.sql).
+// D1 `leads` + Resend). For it to actually save/notify, each Worker needs
+// the `DB` D1 binding (wrangler.jsonc) + `RESEND_API_KEY` secret.
 
 export const cta = {
   eyebrow: "Acceso por invitación",

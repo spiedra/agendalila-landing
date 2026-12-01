@@ -1,0 +1,6 @@
+# Local secrets for `npm run dev:full`. Copy to .dev.vars.dev (git-ignored; Wrangler
+# reads it under `--env dev`).
+#
+# Leave RESEND_API_KEY empty locally: the form function then skips the notification
+# email and still saves the lead. A real key sends real email.
+RESEND_API_KEY=
