@@ -22,6 +22,8 @@ version*.png
 .env
 .env.*
 .dev.vars
+.dev.vars.*
+!.dev.vars.example
 
 # Misc / stray
 logs.txt
