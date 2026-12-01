@@ -27,6 +27,7 @@ import { fillText } from "./fill-text";
 import { stackPains } from "./pains";
 import { productStory } from "./story";
 import { founderParallax } from "./founder";
+import { closingMotion } from "./closing";
 
 /** The `data-motion` names a section can carry, one per motion module. */
 export type MotionName =
@@ -60,6 +61,10 @@ const SECTION_MODULES: ReadonlyArray<readonly [MotionName, SectionModule]> = [
   [
     "founder",
     () => motionElements("founder").forEach((el) => founderParallax(el)),
+  ],
+  [
+    "closing",
+    () => motionElements("closing").forEach((el) => closingMotion(el)),
   ],
 ];
 
