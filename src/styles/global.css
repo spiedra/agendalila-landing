@@ -24,8 +24,28 @@
   font-display: swap;
 }
 
+/* ── Brand font (self-hosted Outfit, latin subset covers Spanish) ── */
+@font-face {
+  font-family: "Outfit";
+  font-style: normal;
+  font-weight: 300 700;
+  font-display: swap;
+  src: url("/fonts/Outfit-latin.woff2") format("woff2");
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC,
+    U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212,
+    U+2215, U+FEFF, U+FFFD;
+}
+
 /* ── Tailwind theme tokens (exposed as utilities + :root vars) ── */
 @theme {
+  /* Brand palette */
+  --color-navy: #2c2556;
+  --color-violet: #7550f5;
+  --color-lilac: #ac97f7;
+  --color-mist: #f2f1f7;
+  --color-grey: #d8d8d8;
+
   /* Lilac scale — the brand's spine */
   --color-lilac-50: #faf6fc;
   --color-lilac-100: #f5f0fa;
@@ -42,7 +62,7 @@
   /* Pops — used sparingly */
   --color-pink: #ff6191;
   --color-orange: #f76d3e;
-  --color-lime: #e5e54c;
+  --color-lime: #d0f283;
 
   /* Status (tinted toward lilac) */
   --color-success: #4a9b6e;
@@ -50,7 +70,7 @@
   --color-danger: #c75462;
 
   --color-white: #ffffff;
-  --color-ink: #1f1a2b;
+  --color-ink: #161616;
 
   /* Service-category accents — beauty (Amorelila's five) + barbershop set */
   --color-service-pestanas: #ff6191;
@@ -64,12 +84,14 @@
   --color-service-color: #6f5c8c; /* tint · muted plum */
 
   /* Fonts */
+  --font-sans: "Outfit", system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-display: "iCiel Cadena", "Rounded Mplus 1c", system-ui, sans-serif;
   --font-body: "Montserrat", system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-mono: ui-monospace, "SF Mono", "JetBrains Mono", monospace;
 
   /* Motion */
   --ease-soft: cubic-bezier(0.4, 0, 0.2, 1);
+  --ease-brand: cubic-bezier(0.19, 1, 0.22, 1);
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
@@ -91,7 +113,7 @@
   --fg-link: var(--color-lilac-700);
 
   /* Brand / interactive — accessibility-safe */
-  --brand: var(--color-lilac-700);
+  --brand: var(--color-violet);
   --brand-hover: var(--color-lilac-800);
   --brand-press: var(--color-lilac-900);
   --brand-soft: var(--color-lilac-150);
@@ -156,7 +178,10 @@
   }
 
   body {
-    font-family: var(--font-body);
+    font-family: var(--font-sans);
+    font-size: 17px;
+    line-height: 1.55;
+    font-weight: 400;
     color: var(--fg-default);
     background: var(--bg-page);
     -webkit-font-smoothing: antialiased;
@@ -184,6 +209,42 @@
     outline: 2px solid var(--brand);
     outline-offset: 3px;
     border-radius: 4px;
+  }
+
+  [data-nav="dark"] :focus-visible {
+    outline-color: var(--color-lime);
+  }
+
+  /* Lenis smooth-scroll rules, copied from lenis/dist/lenis.css */
+  html.lenis,
+  html.lenis body {
+    height: auto;
+  }
+
+  .lenis-smooth {
+    scroll-behavior: auto;
+  }
+
+  .lenis:not(.lenis-autoToggle).lenis-stopped {
+    overflow: clip;
+  }
+
+  .lenis [data-lenis-prevent],
+  .lenis [data-lenis-prevent-wheel],
+  .lenis [data-lenis-prevent-touch],
+  .lenis [data-lenis-prevent-vertical],
+  .lenis [data-lenis-prevent-horizontal] {
+    overscroll-behavior: contain;
+  }
+
+  .lenis.lenis-smooth iframe {
+    pointer-events: none;
+  }
+
+  .lenis.lenis-autoToggle {
+    transition-property: overflow;
+    transition-duration: 1ms;
+    transition-behavior: allow-discrete;
   }
 
   @media (prefers-reduced-motion: reduce) {
