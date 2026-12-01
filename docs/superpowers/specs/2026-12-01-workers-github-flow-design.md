@@ -94,7 +94,8 @@ Chosen in conversation, in order:
   Workers get `assets.not_found_handling: "404-page"`, so unknown paths return a 404
   with the site's own `404.html`. The branded 404 page itself is built on
   `feat/rebrand`, in the new identity; until it lands, a 404 is Cloudflare's plain one.
-  This is the one deliberate difference from today's site.
+  This is one of the two deliberate differences from today's site. The other:
+  `/privacidad` redirects to `/privacidad/` with a 307, where Pages gives a 308.
 - **Prod matches today's site otherwise:** before the cutover the owner reads from
   the Pages project's Production settings its variables (`LEAD_NOTIFY_TO`,
   `LEAD_NOTIFY_FROM`), compatibility date and flags, how `www` is handled, and any
