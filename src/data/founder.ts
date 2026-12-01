@@ -14,6 +14,15 @@ export const founder = {
   badge: "Hecho desde un estudio real",
   name: "Estefanía Sánchez",
   role: "Fundadora · Amorelila & AgendaLila",
+  // Counted in the app's database on 2026-12-01: every appointment Amorelila
+  // booked through AgendaLila, the ones later cancelled included. A
+  // real count only (see content.md § Truth): recount before changing it.
+  usage: {
+    value: "343",
+    label: "citas gestionadas en Amorelila con AgendaLila desde abril 2026",
+  },
+  // The studio's own site, so a visitor can check that it exists.
+  studio: { label: "Conocé Amorelila", href: "https://amorelila.com" },
   photo: "/photos/estefania-profile.jpg",
   alt: "Estefanía Sánchez, fundadora de Amorelila Estética y AgendaLila",
 } as const;
