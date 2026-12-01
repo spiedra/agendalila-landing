@@ -67,7 +67,7 @@ The icons and logos come from the brand's SVGs in `docs/brand/logos/`. `public/f
 
 | File                                                        | Size      | Source                                                       |
 | ----------------------------------------------------------- | --------- | ------------------------------------------------------------ |
-| `public/favicon.png`, `icon-192.png`, `icon-512.png`        | square    | `favicon.svg`, on a transparent ground                       |
+| `public/favicon.png`, `icon-192.png`, `icon-512.png`        | 180×180, 192×192, 512×512 | `favicon.svg`, on a transparent ground |
 | `public/apple-touch-icon.png`                               | 180×180   | the tile's "al" on a full-bleed lilac square (iOS rounds it) |
 | `public/logos/logo-wordmark-{dark,white,lilac}.png`         | 800×406   | `agenda-lila-22`, `-28`, `-30`                               |
 | `public/logos/logo-icon-{lilac,white}.png`                  | 192×155   | `agenda-lila-24`, `-31`                                      |
