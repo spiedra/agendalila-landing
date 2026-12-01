@@ -1,4 +1,9 @@
 ---
+/**
+ * The document shell every page renders inside: `<head>` (meta, Open Graph,
+ * JSON-LD, the font preload) and the page-wide motion module, started once
+ * after the page's content.
+ */
 import "../styles/global.css";
 
 interface Props {
@@ -91,5 +96,9 @@ const jsonLd = {
   </head>
   <body>
     <slot />
+    <script>
+      import { initMotion } from "../scripts/motion/index";
+      initMotion();
+    </script>
   </body>
 </html>
