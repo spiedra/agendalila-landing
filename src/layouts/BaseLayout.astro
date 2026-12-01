@@ -98,8 +98,10 @@ const jsonLd = {
     <!-- Canonical -->
     <link rel="canonical" href={canonicalUrl} />
 
-    <!-- Favicon + app icons -->
-    <link rel="icon" type="image/png" href="/favicon.png" sizes="64x64" />
+    <!-- Favicon + app icons: the SVG tile, with a PNG for browsers without
+         SVG favicons -->
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/png" href="/favicon.png" sizes="180x180" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/manifest.webmanifest" />
 

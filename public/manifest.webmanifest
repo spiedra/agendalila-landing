@@ -4,10 +4,10 @@
   "description": "Software de citas y CRM para tu negocio de servicios.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#faf6fc",
-  "theme_color": "#725f94",
+  "background_color": "#F2F1F7",
+  "theme_color": "#2C2556",
   "icons": [
-    { "src": "/favicon.png", "sizes": "64x64", "type": "image/png" },
-    { "src": "/apple-touch-icon.png", "sizes": "180x180", "type": "image/png" }
+    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png" }
   ]
 }
