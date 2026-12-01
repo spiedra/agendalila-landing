@@ -1,0 +1,123 @@
+name: Deploy prod
+
+# Promotes the commit the dev Worker runs to prod (agendalila-landing-prod,
+# served on agendalila.com). Run by hand, from master only. Steps: refuse any
+# other ref, read which commit dev serves (promote-version.sh, as on master,
+# refuses unless one SHA-tagged version serves 100%), prove that commit is on
+# master, check it out, build it and deploy it at 100% with deploy-version.sh
+# as it is at that commit. The `tag` job then moves the Git tag `landing-prod`
+# to that commit, so `git log landing-prod` is what prod runs and
+# `git log landing-prod..master` is what the next promotion would ship.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# One prod rollout at a time; never abort one in flight.
+concurrency:
+  group: deploy-prod-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  promote:
+    name: Promote dev's commit to prod
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    environment: prod
+    outputs:
+      sha: ${{ steps.dev.outputs.sha }}
+    steps:
+      - name: Refuse a ref other than master
+        env:
+          REF: ${{ github.ref }}
+        run: |
+          if [ "$REF" != "refs/heads/master" ]; then
+            echo "::error::Deploy prod runs only from refs/heads/master; refusing ${REF}"
+            exit 1
+          fi
+
+      - name: Validate secrets
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+        run: |
+          if [ -z "$CLOUDFLARE_API_TOKEN" ]; then
+            echo "::error::CLOUDFLARE_API_TOKEN is not set (a secret of the prod Environment)"
+            exit 1
+          fi
+
+      - name: Checkout master
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1  # v7.1.0
+        with:
+          node-version-file: .node-version
+          cache: npm
+
+      - name: Install master's dependencies
+        run: npm ci
+
+      - name: Read the commit dev runs
+        id: dev
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          STATUS: ${{ runner.temp }}/dev-deployment-status.json
+          VIEW: ${{ runner.temp }}/dev-version-view.json
+        run: |
+          set -euo pipefail
+          npx wrangler deployments status --env dev --json > "$STATUS"
+          npx wrangler versions view "$(jq -r '.versions[0].version_id' "$STATUS")" --env dev --json > "$VIEW"
+          sha="$(bash scripts/promote-version.sh "$STATUS" "$VIEW")"
+          echo "dev runs commit ${sha}"
+          echo "sha=${sha}" >> "$GITHUB_OUTPUT"
+
+      - name: Check the commit dev runs is on master
+        env:
+          SHA: ${{ steps.dev.outputs.sha }}
+        run: |
+          if ! git merge-base --is-ancestor "$SHA" HEAD; then
+            echo "::error::dev's commit ${SHA} is not on master; refusing to promote it"
+            exit 1
+          fi
+
+      - name: Check out the commit dev runs
+        env:
+          SHA: ${{ steps.dev.outputs.sha }}
+        run: git checkout --quiet --detach "$SHA"
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build the Worker
+        run: npm run build:worker
+
+      - name: Deploy the commit at 100%
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          SHA: ${{ steps.dev.outputs.sha }}
+        run: bash scripts/deploy-version.sh prod "$SHA"
+
+  tag:
+    name: Move the landing-prod tag
+    needs: promote
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - name: Point landing-prod at the promoted commit
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          SHA: ${{ needs.promote.outputs.sha }}
+        run: |
+          set -euo pipefail
+          if gh api "repos/${REPO}/git/refs/tags/landing-prod" > /dev/null 2>&1; then
+            gh api -X PATCH "repos/${REPO}/git/refs/tags/landing-prod" -f sha="$SHA" -F force=true > /dev/null
+          else
+            gh api -X POST "repos/${REPO}/git/refs" -f ref=refs/tags/landing-prod -f sha="$SHA" > /dev/null
+          fi
+          echo "landing-prod -> ${SHA}"
