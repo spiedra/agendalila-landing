@@ -145,7 +145,8 @@
     background: var(--color-navy);
   }
 
-  /* Lenis smooth-scroll rules, copied from lenis/dist/lenis.css */
+  /* Lenis smooth-scroll rules, after lenis/dist/lenis.css; `.lenis-smooth`
+     is this site's addition. */
   html.lenis,
   html.lenis body {
     height: auto;
