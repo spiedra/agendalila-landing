@@ -13,13 +13,13 @@
  *
  * Pinned layout: on a screen with room for it, the motion module
  * (`src/scripts/motion/story.ts`, whose `PIN_ROOM` says which) marks the
- * story's block
- * (`data-motion="story"`) `story--pinned`, and only then do the styles below
- * lay the same markup over itself in one screen-high frame: the tab row (each
- * feature's one-word `tab`) and every article's text share the left column,
- * every phone the right, and the module shows one feature at a time while the
- * block stays pinned. A state switched by that class reaches across several
- * elements, so it lives in this file's scoped styles, not in utilities.
+ * story's block (`data-motion="story"`) `story--pinned`, and only then do the
+ * styles below lay the same markup over itself in one screen-high frame: the
+ * tab row (each feature's one-word `tab`) and every article's text share the
+ * left column, every phone the right, and the module shows one feature at a
+ * time while the block stays pinned. A state switched by that class reaches
+ * across several elements, so it lives in this file's scoped styles, not in
+ * utilities.
  */
 import SectionHead from "./SectionHead.astro";
 import Eyebrow from "./Eyebrow.astro";

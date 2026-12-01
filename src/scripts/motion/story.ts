@@ -25,7 +25,9 @@ const PINNED_CLASS = "story--pinned";
  * feature's text and 24px below it. The narrower the column, the taller the
  * text wraps, so the height steps down as the width grows. Measured against
  * the copy in `src/data/features.ts`, with about 30px to spare at each step:
- * longer copy needs these raised.
+ * longer copy needs these raised. To measure again, pin the story at a width,
+ * scroll to each step, and compare the bottom of that step's text block with
+ * the bottom of the frame.
  */
 const PIN_ROOM = [
   { minWidth: 600, minHeight: 700 },

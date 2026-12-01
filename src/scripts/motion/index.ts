@@ -5,7 +5,8 @@
  * Motion only enhances a page that is already complete. Under
  * `prefers-reduced-motion: reduce` no motion starts, the logo intro included,
  * and every section stays in its static, readable layout; only the nav still
- * follows the ground beneath it, a colour change. If this bundle never loads, the nav keeps its dark look.
+ * follows the ground beneath it, a colour change. If this bundle never loads,
+ * the nav keeps its dark look.
  *
  * A section opts into motion with a `data-motion="<name>"` attribute on the
  * element its module animates. A module joins by one import and one entry in
