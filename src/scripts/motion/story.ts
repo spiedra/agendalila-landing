@@ -177,6 +177,12 @@ function pinStory(
     },
   });
 
+  // ScrollTrigger measures its triggers in the order they were made. After a
+  // resize re-runs this branch, the pin is the newest, and the triggers below
+  // it (the founder's, the closing's) would be measured before its spacer
+  // exists; put them back in page order.
+  ScrollTrigger.sort();
+
   const jumpTo = (step: number): void => {
     const distance = pin.end - pin.start;
     lenis.scrollTo(pin.start + (distance * step) / lastStep, {
