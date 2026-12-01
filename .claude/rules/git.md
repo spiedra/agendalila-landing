@@ -46,30 +46,35 @@ topics: order of work → `methodology.md`, naming → `clean-code.md`, comments
 
 The same types, then what the branch does, in words separated by hyphens:
 `feat/testimonials`, `fix/form-error-state`. A branch is cut from `master` and merged
-back through a pull request. Every pushed branch gets a Cloudflare preview URL.
-`master` is production: it changes only by merging a pull request, and only when the
-user says to merge.
+back through a pull request. A branch gets no deployment of its own: a change first
+runs on Cloudflare on dev, after it merges. `master` is what dev runs and the only
+source of what prod runs (`README.md` § Deployment): it changes only by merging a pull
+request, and only when the user says to merge.
 
 ## Pull requests
 
 - The title takes the commit format and describes the branch as a whole.
 - The description says why the change exists, what it does, what it deliberately
-  leaves undone, what was proven rather than assumed (commands run, the preview URL
-  checked, screenshots of visual changes), and which steps of `methodology.md` were
-  skipped, and why. A reviewer's first question is always "how do you know", and a
-  description that answers it before being asked is the point.
+  leaves undone, what was proven rather than assumed (commands run, screenshots of
+  visual changes, and for a change under `functions/` its local `npm run dev:full`
+  run), and which steps of `methodology.md` were skipped, and why. The check on dev
+  comes after the merge (`methodology.md` step 6), so the pull request cannot show
+  it. A reviewer's first question is always "how do you know", and a description
+  that answers it before being asked is the point.
 - A branch that depends on another opens against that branch, not against `master`,
   so its diff shows only its own work. Retarget it to `master` before its base merges:
   deleting a merged base branch closes every pull request still opened against it.
 
 ## Merging
 
-**Squash by default**, with `gh pr merge --squash --delete-branch`. A pull request
-lands on `master` as one commit taking the pull request's title, so every commit on
-`master` is a complete change that builds, and every one is a production deploy. The
-branch's individual commits then live only in the pull request, where they are read
-in review. A branch whose commits are individually worth reading later is the
-exception, and merges with them intact.
+**Squash only**, with `gh pr merge --squash --delete-branch`. The `master` ruleset
+enforces it: a pull request is required, its check `ci` must pass on a branch up to
+date with `master`, squash is the only merge method, force pushes and deletion are
+blocked, and its bypass list is empty, admins included. A pull request lands on
+`master` as one commit taking the pull request's title, so every commit on `master`
+is a complete change that builds, and every one deploys dev and can be promoted to
+prod. The branch's individual commits then live only in the pull request, where they
+are read in review.
 
 **Never rewrite what is published.** A branch nobody else has may be rebased or
 amended freely. Once `master` has it, or someone else could have pulled it, it

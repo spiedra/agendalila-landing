@@ -6,6 +6,8 @@ paths:
   - "astro.config.mjs"
   - "package.json"
   - "schema.sql"
+  - "wrangler.jsonc"
+  - "scripts/**"
 ---
 
 # Architecture
@@ -29,13 +31,15 @@ needs it, and the content works without it.
 | `src/layouts/BaseLayout.astro` | The document shell: `<head>`, meta, Open Graph, JSON-LD.                                                                                                                            |
 | `src/pages/`                   | Routes, composing sections. No logic.                                                                                                                                               |
 | `src/styles/global.css`        | Design tokens and base styles.                                                                                                                                                      |
-| `functions/`                   | Cloudflare Pages Functions, the only server code. Plain JS without npm dependencies; `astro dev` does not run them.                                                                 |
+| `functions/`                   | The only server code, routed by file path and compiled into the Worker's script by `npm run build:worker`. Plain JS without npm dependencies; `astro dev` does not run it.          |
 | `public/`                      | Static assets, served as-is.                                                                                                                                                        |
+| `wrangler.jsonc`               | Both Workers' configuration (prod at the top level, dev under `env.dev`): account, static assets, bindings, compatibility date. No secrets.                                         |
+| `scripts/`                     | The deploy scripts the workflows call, with their bash tests under `scripts/tests/`.                                                                                                |
 
 - A section component imports its own data module. Data modules import no
   components.
-- Secrets and service configuration live in Cloudflare bindings and environment
-  variables, never in code. `README.md` § Operations lists them.
+- Secrets live in Worker secrets and GitHub Environments; service configuration in
+  `wrangler.jsonc` bindings. Never in code. `README.md` § Operations lists them.
 
 ## Contracts
 
