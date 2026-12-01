@@ -19,8 +19,11 @@ What the site says, and how it says it. Siblings own their topics: where copy li
   first-person story, where she describes her own studio.
 - Write the way Estefanía talks, then read it aloud. Plain beats clever.
 - No AI or brochure tells: jargon as nouns (voseo, win-back, superficies), hype,
-  clever paradoxes, chains of em-dashes, off-brand slang. Money is "plata", never
-  "dinero".
+  clever paradoxes, off-brand slang. Money is "plata", never "dinero".
+- No em dash (—) in visitor-facing copy. Per the RAE's _Diccionario panhispánico de
+  dudas_, an aside takes commas (or parentheses, to set it further apart); a list
+  closed by what sums it up, or an explanation, takes a colon. A `<title>` separates
+  the page from the brand with "|".
 - Estefanía's business is an "estudio". The nail segment is "Manicuristas".
 
 ## Truth

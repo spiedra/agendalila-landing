@@ -50,7 +50,7 @@ export const features: readonly Feature[] = [
     tab: "Clientes",
     title: "Te acordás de cada cliente. El sistema se acuerda por vos.",
     description:
-      "El historial, las preferencias, las alergias, el cumpleaños — todo guardado y disponible la próxima vez que esa persona se sienta en tu silla.",
+      "El historial, las preferencias, las alergias, el cumpleaños: todo guardado y disponible la próxima vez que esa persona se sienta en tu silla.",
     bullets: [
       "Historial completo de servicios, notas y fotos.",
       "Tags personalizables (VIP, alergias, color favorito).",
@@ -67,20 +67,20 @@ export const features: readonly Feature[] = [
     bullets: [
       "Email automático: confirmación, recordatorio 24h antes y saludo de cumpleaños.",
       { text: "Recordatorios automáticos por WhatsApp", soon: true },
-      "Plantillas editables — el tono lo ponés vos.",
+      "Plantillas editables: el tono lo ponés vos.",
     ],
     mock: "reminders",
   },
   {
     eyebrow: "Tu página de reservas",
     tab: "Reservas",
-    title: "Tu propia página de reservas — con tu marca, no la nuestra.",
+    title: "Tu propia página de reservas. Con tu marca, no la nuestra.",
     description:
       "Tu página tiene su propia dirección, `tu-salon.agendalila.com`, con tus colores, tu logo y solo tus servicios. La compartís donde quieras: Instagram, el bio de WhatsApp o una tarjeta.",
     bullets: [
-      "Color y logo de tu negocio — no una marca genérica.",
+      "Color y logo de tu negocio, no una marca genérica.",
       "Reserva en 4 pasos, optimizada para móvil.",
-      "Funciona 24/7 — incluso cuando estás durmiendo.",
+      "Funciona 24/7, incluso cuando estás durmiendo.",
     ],
     mock: "booking",
   },
@@ -89,7 +89,7 @@ export const features: readonly Feature[] = [
     tab: "Métricas",
     title: "Sabés cómo te fue el mes sin abrir Excel.",
     description:
-      "Ingresos, reservas, ocupación, retención, servicio más vendido — al toque, sin que tengas que sumar nada a mano. Si algo bajó, te enterás antes de que sea tarde.",
+      "Ingresos, reservas, ocupación, retención, servicio más vendido: al toque, sin que tengas que sumar nada a mano. Si algo bajó, te enterás antes de que sea tarde.",
     bullets: [
       "Resumen diario · comparativa mes vs mes.",
       "Tasa de retención y clientes en riesgo.",
