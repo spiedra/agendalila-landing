@@ -8,9 +8,13 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 import Nav from "../components/Nav.astro";
 import Footer from "../components/Footer.astro";
 import Eyebrow from "../components/Eyebrow.astro";
+import { site } from "../data/site";
 
 const updated = "26 de mayo de 2026";
 const h2 = "mb-2 text-xl font-semibold tracking-[-0.02em] text-navy";
+// Navy text with a violet underline: violet text on mist falls short of AA.
+const emailLink =
+  "font-medium text-navy underline decoration-violet underline-offset-2";
 ---
 
 <BaseLayout
@@ -101,9 +105,8 @@ const h2 = "mb-2 text-xl font-semibold tracking-[-0.02em] text-navy";
           <p>
             En cualquier momento podés pedirnos ver, corregir o borrar tus
             datos. Escribinos a <a
-              href="mailto:info@agendalila.com"
-              class="font-medium text-violet underline underline-offset-2"
-              >info@agendalila.com</a
+              href={`mailto:${site.email}`}
+              class={emailLink}>{site.email}</a
             > y lo resolvemos.
           </p>
         </section>
@@ -112,9 +115,8 @@ const h2 = "mb-2 text-xl font-semibold tracking-[-0.02em] text-navy";
           <h2 class={h2}>Contacto</h2>
           <p>
             ¿Dudas sobre tus datos? Escribinos a <a
-              href="mailto:info@agendalila.com"
-              class="font-medium text-violet underline underline-offset-2"
-              >info@agendalila.com</a
+              href={`mailto:${site.email}`}
+              class={emailLink}>{site.email}</a
             >.
           </p>
         </section>
