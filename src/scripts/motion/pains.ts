@@ -57,7 +57,7 @@ export function stackPains(block: HTMLElement): void {
     stack
       .to(card, {
         yPercent: (i + 1) * STACK_STEP_Y_PERCENT,
-        ease: "power2.out",
+        ease: "expo.out",
       })
       .to(
         cardsBelow,
