@@ -1,17 +1,24 @@
-// "Producto" — the five surfaces, in the order an owner discovers them.
-// Copy lives here; each feature's visual mock is a dedicated component under
-// components/feature-mocks/, keyed by `mock`. `tone` tints the visual panel;
-// `reverse` flips the desktop columns (visual-left) for the zig-zag rhythm.
-// Inline code in a description is written between `backticks`.
+/**
+ * "Producto": the five features, in the order an owner discovers them, as the
+ * product story in `Features.astro` tells them. Copy lives here; each
+ * feature's phone screen is a dedicated component under
+ * `components/feature-mocks/`, keyed by `mock`. Inline code in a description
+ * is written between `backticks`.
+ */
 
+/** One feature of the product story. */
 export interface Feature {
+  /** The label above the feature's title. */
   eyebrow: string;
+  /** The feature's one-word name on the story's tab, where the eyebrow is too
+   * long to fit. */
+  tab: string;
   title: string;
   description: string;
+  /** Plain text, or `{ text, soon: true }` for a capability that is not live
+   * yet, which the page marks with a "Próximamente" pill. */
   bullets: readonly (string | { text: string; soon?: boolean })[];
   mock: "agenda" | "crm" | "reminders" | "booking" | "metrics";
-  tone: "lilac" | "peach" | "blue";
-  reverse: boolean;
 }
 
 export const featuresHead = {
@@ -21,9 +28,13 @@ export const featuresHead = {
     "Agenda, clientes, recordatorios, tu página de reservas y métricas: todo en una sola plataforma.",
 };
 
+/** The pill on anything marked `soon`: it is not live yet (`content.md` § Truth). */
+export const soonLabel = "Próximamente";
+
 export const features: readonly Feature[] = [
   {
     eyebrow: "Agenda",
+    tab: "Agenda",
     title: "Una vista de tu día que se entiende al toque.",
     description:
       "Citas codificadas por categoría, vista por día / semana / mes, huecos detectados automáticamente. Sin doble reserva, nunca.",
@@ -33,11 +44,10 @@ export const features: readonly Feature[] = [
       "Buffer entre citas configurable por servicio.",
     ],
     mock: "agenda",
-    tone: "lilac",
-    reverse: false,
   },
   {
     eyebrow: "Ficha de cliente · CRM",
+    tab: "Clientes",
     title: "Te acordás de cada cliente. El sistema se acuerda por vos.",
     description:
       "El historial, las preferencias, las alergias, el cumpleaños — todo guardado y disponible la próxima vez que esa persona se sienta en tu silla.",
@@ -47,12 +57,11 @@ export const features: readonly Feature[] = [
       "Búsqueda instantánea por nombre, teléfono o servicio.",
     ],
     mock: "crm",
-    tone: "peach",
-    reverse: true,
   },
   {
     eyebrow: "Recordatorios",
-    title: "Que no se te pase recordarle a ninguna clienta.",
+    tab: "Recordatorios",
+    title: "Que no se te pase recordarle a nadie.",
     description:
       "El recordatorio por email se manda solo: confirmación al reservar y aviso el día antes. Y pronto, también por WhatsApp.",
     bullets: [
@@ -61,11 +70,10 @@ export const features: readonly Feature[] = [
       "Plantillas editables — el tono lo ponés vos.",
     ],
     mock: "reminders",
-    tone: "blue",
-    reverse: false,
   },
   {
     eyebrow: "Tu página de reservas",
+    tab: "Reservas",
     title: "Tu propia página de reservas — con tu marca, no la nuestra.",
     description:
       "Tu página tiene su propia dirección, `tu-salon.agendalila.com`, con tus colores, tu logo y solo tus servicios. La compartís donde quieras: Instagram, el bio de WhatsApp o una tarjeta.",
@@ -75,21 +83,18 @@ export const features: readonly Feature[] = [
       "Funciona 24/7 — incluso cuando estás durmiendo.",
     ],
     mock: "booking",
-    tone: "lilac",
-    reverse: true,
   },
   {
     eyebrow: "Métricas",
+    tab: "Métricas",
     title: "Sabés cómo te fue el mes sin abrir Excel.",
     description:
-      "Ingresos, reservas, ocupación, retención, servicio más vendido — al toque, sin que tengas que sumar nada vos misma. Si algo bajó, te enterás antes de que sea tarde.",
+      "Ingresos, reservas, ocupación, retención, servicio más vendido — al toque, sin que tengas que sumar nada a mano. Si algo bajó, te enterás antes de que sea tarde.",
     bullets: [
       "Resumen diario · comparativa mes vs mes.",
       "Tasa de retención y clientes en riesgo.",
       "Export a CSV cuando lo necesités.",
     ],
     mock: "metrics",
-    tone: "lilac",
-    reverse: false,
   },
 ];

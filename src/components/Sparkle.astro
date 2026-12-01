@@ -1,0 +1,24 @@
+---
+/**
+ * The brand book's four-point sparkle: a star with concave sides, drawn in
+ * `currentColor` so its colour follows the text around it. Decorative only,
+ * hidden from assistive tech, and never placed under text. Size and place it
+ * through `class`.
+ */
+interface Props {
+  class?: string;
+}
+
+const { class: className } = Astro.props;
+---
+
+<svg
+  viewBox="0 0 24 24"
+  aria-hidden="true"
+  class:list={["shrink-0", className]}
+>
+  <path
+    fill="currentColor"
+    d="M12 0c.8 6.4 5.6 11.2 12 12-6.4.8-11.2 5.6-12 12-.8-6.4-5.6-11.2-12-12C6.4 11.2 11.2 6.4 12 0z"
+  ></path>
+</svg>

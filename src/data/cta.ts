@@ -1,12 +1,14 @@
 // Final CTA — the "Solicitá tu invitación" request form. Copy + option lists
-// live here; the field layout is bespoke in FinalCta.astro.
+// live here; the field layout is bespoke in FinalCta.astro. The heading is data
+// in two parts: `titleLead`, then `titleAccent`, the word set in lime.
 // The form POSTs to /api/request-invite (functions/api/request-invite.js →
 // D1 `leads` + Resend). For it to actually save/notify, each Worker needs
 // the `DB` D1 binding (wrangler.jsonc) + `RESEND_API_KEY` secret.
 
 export const cta = {
   eyebrow: "Acceso por invitación",
-  title: "Solicitá tu invitación.",
+  titleLead: "Solicitá tu",
+  titleAccent: "invitación.",
   intro:
     "Decinos un poco de tu negocio. Si encaja, te respondemos en 1-2 días para coordinar tu arranque. Sin compromiso, sin tarjeta de crédito.",
   secondaryPre: "¿Querés ver la app primero? Mirá el ",

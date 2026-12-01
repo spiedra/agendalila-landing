@@ -1,12 +1,35 @@
 ---
+/**
+ * The product section on mist, told as a story: the section head, then one
+ * `<article>` per feature in `src/data/features.ts`. One article renders the
+ * feature's eyebrow, its title, its description (a `backticked` run becomes
+ * `<code>`), every bullet (a `soon` one keeps its "Próximamente" pill) and its
+ * own phone screen, a mock from `feature-mocks/` inside `PhoneFrame`.
+ *
+ * Stacked layout, the whole section without scroll motion, and on small
+ * screens with it: the articles follow one another, text above phone below
+ * 600px wide, text and phone side by side from 600px. Nothing is hidden, and
+ * the tab row and the progress bar, which only work with motion, are not shown.
+ *
+ * Pinned layout: on a screen with room for it, the motion module
+ * (`src/scripts/motion/story.ts`, whose `PIN_ROOM` says which) marks the
+ * story's block (`data-motion="story"`) `story--pinned`, and only then do the
+ * styles below lay the same markup over itself in one screen-high frame: the
+ * tab row (each feature's one-word `tab`) and every article's text share the
+ * left column, every phone the right, and the module shows one feature at a
+ * time while the block stays pinned. A state switched by that class reaches
+ * across several elements, so it lives in this file's scoped styles, not in
+ * utilities.
+ */
 import SectionHead from "./SectionHead.astro";
-import Feature from "./Feature.astro";
+import Eyebrow from "./Eyebrow.astro";
+import PhoneFrame from "./PhoneFrame.astro";
 import AgendaMock from "./feature-mocks/AgendaMock.astro";
 import CrmMock from "./feature-mocks/CrmMock.astro";
 import RemindersMock from "./feature-mocks/RemindersMock.astro";
 import BookingMock from "./feature-mocks/BookingMock.astro";
 import MetricsMock from "./feature-mocks/MetricsMock.astro";
-import { features, featuresHead } from "../data/features";
+import { features, featuresHead, soonLabel } from "../data/features";
 
 const MOCKS = {
   agenda: AgendaMock,
@@ -15,31 +38,153 @@ const MOCKS = {
   booking: BookingMock,
   metrics: MetricsMock,
 };
+
+/** Split a description into plain and code runs on its `backtick` spans. */
+const splitRuns = (text: string) =>
+  text.split(/`([^`]+)`/).map((run, i) => ({ text: run, isCode: i % 2 === 1 }));
 ---
 
-<section id="producto" class="px-6 py-20">
-  <div class="mx-auto max-w-[1140px]">
+<section id="producto" data-nav="light" class="bg-mist text-navy">
+  <div
+    class="mx-auto max-w-[1440px] px-[max(5vw,16px)] pt-[clamp(96px,14vw,200px)]"
+  >
     <SectionHead
       eyebrow={featuresHead.eyebrow}
       title={featuresHead.title}
       description={featuresHead.description}
     />
-    {
-      features.map((f) => {
-        const Mock = MOCKS[f.mock];
-        return (
-          <Feature
-            eyebrow={f.eyebrow}
-            title={f.title}
-            description={f.description}
-            bullets={f.bullets}
-            reverse={f.reverse}
-            tone={f.tone}
-          >
-            <Mock slot="visual" />
-          </Feature>
-        );
-      })
-    }
+  </div>
+
+  <div data-motion="story" class="story relative">
+    <div
+      class="story-grid mx-auto grid max-w-[1440px] gap-y-[clamp(72px,10vw,128px)] px-[max(5vw,16px)] pb-[clamp(96px,12vw,160px)]"
+    >
+      <div class="story-tabs hidden flex-wrap gap-1.5 min-[900px]:gap-2">
+        {
+          features.map((feature) => (
+            <button
+              type="button"
+              data-story-tab
+              class="min-h-11 cursor-pointer rounded-full bg-white px-3 text-sm font-medium text-violet min-[900px]:px-4 transition-colors duration-400 aria-[current=step]:bg-violet aria-[current=step]:text-white"
+            >
+              {feature.tab}
+            </button>
+          ))
+        }
+      </div>
+
+      {
+        features.map((feature) => {
+          const Mock = MOCKS[feature.mock];
+          return (
+            <article class="story-feature grid items-center gap-10 min-[600px]:grid-cols-[minmax(0,1fr)_minmax(0,0.8fr)] min-[600px]:gap-[clamp(24px,4vw,64px)]">
+              <div data-story-text class="story-text">
+                <Eyebrow>{feature.eyebrow}</Eyebrow>
+                <h3 class="mt-4 max-w-[13em] text-[clamp(28px,3.6vw,52px)] leading-[1.03] font-semibold tracking-[-0.03em] text-navy">
+                  {feature.title}
+                </h3>
+                <p class="mt-4 max-w-[32em] text-[clamp(16px,1.3vw,19px)] leading-[1.55] text-navy/80">
+                  {splitRuns(feature.description).map((run) =>
+                    run.isCode ? (
+                      <code
+                        class="rounded-tile bg-white px-1.5 py-0.5 font-sans font-medium text-navy"
+                        set:text={run.text}
+                      />
+                    ) : (
+                      run.text
+                    ),
+                  )}
+                </p>
+                <ul class="mt-5 grid max-w-[32em] gap-2 text-base">
+                  {feature.bullets.map((bullet) => {
+                    const text =
+                      typeof bullet === "string" ? bullet : bullet.text;
+                    const soon = typeof bullet === "object" && bullet.soon;
+                    return (
+                      <li class="flex gap-2.5">
+                        <span
+                          aria-hidden="true"
+                          class="mt-[3px] grid size-[18px] flex-none place-items-center rounded-full bg-lime"
+                        >
+                          <svg viewBox="0 0 20 20" class="size-3">
+                            <path
+                              d="M5 10.5l3 3 7-7"
+                              class="fill-none stroke-navy stroke-[2.4] [stroke-linecap:round] [stroke-linejoin:round]"
+                            />
+                          </svg>
+                        </span>
+                        <span>
+                          {text}
+                          {soon && (
+                            <span class="ml-1.5 inline-block rounded-full bg-lilac px-2 py-px align-[1px] text-xs font-semibold text-navy">
+                              {soonLabel}
+                            </span>
+                          )}
+                        </span>
+                      </li>
+                    );
+                  })}
+                </ul>
+              </div>
+              <div
+                data-story-phone
+                class="story-phone w-[min(280px,78vw)] justify-self-center min-[600px]:w-[min(330px,100%)]"
+              >
+                <PhoneFrame>
+                  <Mock />
+                </PhoneFrame>
+              </div>
+            </article>
+          );
+        })
+      }
+    </div>
+
+    <div
+      data-story-progress
+      aria-hidden="true"
+      class="story-progress absolute inset-x-0 bottom-0 hidden h-1 origin-left scale-x-0 bg-violet"
+    >
+    </div>
   </div>
 </section>
+
+<style>
+  /* The pinned frame: one screen high, below the fixed nav. Rows 1 and 4 take
+     the spare height, so the tabs and text sit centred beside the phone. */
+  .story--pinned {
+    height: 100svh;
+    overflow: hidden;
+  }
+  .story--pinned .story-grid {
+    height: 100%;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 0.8fr);
+    grid-template-rows: 1fr auto auto 1fr;
+    column-gap: clamp(24px, 4vw, 64px);
+    row-gap: 0;
+    padding-top: 72px;
+    padding-bottom: 24px;
+  }
+  .story--pinned .story-tabs {
+    display: flex;
+    grid-area: 2 / 1;
+    margin-bottom: 28px;
+  }
+  /* The article's own box gives way, so its text and phone join the frame's
+     grid; the article stays in the markup for the stacked layout. */
+  .story--pinned .story-feature {
+    display: contents;
+  }
+  .story--pinned .story-text {
+    grid-area: 3 / 1;
+  }
+  /* Every phone in the right column, as tall as the frame allows. */
+  .story--pinned .story-phone {
+    grid-area: 1 / 2 / -1 / 3;
+    align-self: center;
+    width: min(330px, 100%, calc((100svh - 120px) * 9 / 18.5));
+  }
+  .story--pinned .story-progress {
+    display: block;
+  }
+</style>

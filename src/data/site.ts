@@ -12,8 +12,14 @@ export const site = {
     "Software de citas y CRM para negocios de servicios — hecho por una esteticista que vive el problema.",
   email: "info@agendalila.com",
 
-  // Primary CTA — invitation-only, used across the page.
-  cta: { label: "Solicitá tu invitación", href: "/#solicitar" },
+  // Primary CTA — invitation-only, used across the page. `short` is the same
+  // call to action where the full label does not fit on one line (the nav on
+  // phones).
+  cta: {
+    label: "Solicitá tu invitación",
+    short: "Solicitar",
+    href: "/#solicitar",
+  },
 
   nav: [
     { label: "Producto", href: "/#producto" },

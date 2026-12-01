@@ -1,0 +1,34 @@
+---
+/**
+ * The AgendaLila logotype, inlined from the brand SVGs so it is never
+ * re-typeset in a font. The wordmark is the logo everywhere; the isotipo (the
+ * "a" with the lilac stroke) belongs to the intro and the icons only.
+ *
+ * Its two inks are CSS custom properties, read where the SVG paints:
+ * `--logo-ink` (the letters, navy by default) and `--logo-accent` (the lilac
+ * strokes). The defaults live on `:root` in `global.css`, so any ancestor can
+ * recolour the logo for its ground by setting either property, and the logo
+ * follows when that ancestor restyles.
+ *
+ * Size it with a height on `class`: the SVG fills the wrapper's height and
+ * keeps its aspect ratio. It is `aria-hidden`, because the link or heading
+ * around it carries the accessible name.
+ */
+import wordmark from "../assets/logos/wordmark.svg?raw";
+import isotipo from "../assets/logos/isotipo.svg?raw";
+
+interface Props {
+  /** `wordmark` is the full logotype; `isotipo` is the standalone "a" mark. */
+  variant: "wordmark" | "isotipo";
+  class?: string;
+}
+
+const { variant, class: className } = Astro.props;
+const svg = variant === "wordmark" ? wordmark : isotipo;
+---
+
+<span
+  aria-hidden="true"
+  class:list={["block [&>svg]:block [&>svg]:h-full [&>svg]:w-auto", className]}
+  set:html={svg}
+/>

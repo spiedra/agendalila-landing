@@ -1,5 +1,17 @@
 ---
+/**
+ * The document shell every page renders inside: `<head>` (meta, Open Graph,
+ * JSON-LD, the font preload) and the page-wide motion module, started once
+ * after the page's content.
+ *
+ * On the home page it also stages the logo intro: a blocking script at the top
+ * of `<head>` puts `intro-pending` on `<html>` before first paint (a navy
+ * cover, in `global.css`) when the intro is due, and the body carries the
+ * overlay's markup in `<template id="intro-mark">` for `intro.ts` to play.
+ * Other pages carry neither.
+ */
 import "../styles/global.css";
+import Logo from "../components/Logo.astro";
 
 interface Props {
   title?: string;
@@ -13,6 +25,23 @@ const {
 
 const ogImage = new URL("/og-image.jpg", Astro.site).href;
 const canonicalUrl = new URL(Astro.url.pathname, Astro.site).href;
+const isHome = Astro.url.pathname === "/";
+
+/**
+ * The intro's cover, decided before first paint, so it blocks parsing at the
+ * top of `<head>`. The intro plays once per session (`al-intro`) and never
+ * under reduced motion. The flag is stored before the cover is shown, so a
+ * failing bundle or a storage error never covers the page twice; storage that
+ * throws means no intro at all. The timeout is the failsafe for a bundle that
+ * never runs: `intro.ts` removes the class sooner when it takes over.
+ */
+const INTRO_COVER_SCRIPT = `try {
+  if (!sessionStorage.getItem("al-intro") && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    sessionStorage.setItem("al-intro", "1");
+    document.documentElement.classList.add("intro-pending");
+    setTimeout(function () { document.documentElement.classList.remove("intro-pending"); }, 3000);
+  }
+} catch (e) {}`;
 
 // SaaS product schema (not a LocalBusiness — that's the salon site).
 const jsonLd = {
@@ -36,6 +65,7 @@ const jsonLd = {
 <html lang="es">
   <head>
     <meta charset="UTF-8" />
+    {isHome && <script is:inline set:html={INTRO_COVER_SCRIPT} />}
     <meta
       name="viewport"
       content="width=device-width, initial-scale=1.0, viewport-fit=cover"
@@ -44,8 +74,8 @@ const jsonLd = {
     <meta name="description" content={description} />
     <meta name="robots" content="index, follow" />
 
-    <!-- Theme (interactive brand color, AA-safe) -->
-    <meta name="theme-color" content="#725f94" />
+    <!-- Theme (navy brand ground) -->
+    <meta name="theme-color" content="#2C2556" />
     <meta name="apple-mobile-web-app-status-bar-style" content="default" />
 
     <!-- Open Graph -->
@@ -68,24 +98,20 @@ const jsonLd = {
     <!-- Canonical -->
     <link rel="canonical" href={canonicalUrl} />
 
-    <!-- Favicon + app icons -->
-    <link rel="icon" type="image/png" href="/favicon.png" sizes="64x64" />
+    <!-- Favicon + app icons: the SVG tile, with a PNG for browsers without
+         SVG favicons -->
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/png" href="/favicon.png" sizes="180x180" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/manifest.webmanifest" />
 
-    <!-- Font preloading: iCiel Cadena self-hosted; Montserrat via Google -->
+    <!-- Font preloading: Outfit, self-hosted -->
     <link
       rel="preload"
-      href="/fonts/iCielCadena.woff2"
+      href="/fonts/Outfit-latin.woff2"
       as="font"
       type="font/woff2"
       crossorigin
-    />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Rounded+Mplus+1c:wght@400;500&display=swap"
-      rel="stylesheet"
     />
 
     <!-- Structured data -->
@@ -97,5 +123,46 @@ const jsonLd = {
   </head>
   <body>
     <slot />
+    {
+      isHome && (
+        <template id="intro-mark">
+          {/* Cloned by intro.ts: five navy columns that lift away, and the
+              mark centred over them. The wordmark slot is filled from the
+              nav's own wordmark, so its SVG is not shipped twice. */}
+          <div
+            data-intro
+            aria-hidden="true"
+            class="pointer-events-none fixed inset-0 z-[60] grid place-items-center"
+          >
+            <div class="absolute inset-0 grid grid-cols-5">
+              <div data-intro-part="column" class="bg-navy" />
+              <div data-intro-part="column" class="bg-navy" />
+              <div data-intro-part="column" class="bg-navy" />
+              <div data-intro-part="column" class="bg-navy" />
+              <div data-intro-part="column" class="bg-navy" />
+            </div>
+            <div
+              data-intro-part="mark"
+              class="relative h-[clamp(64px,12vw,120px)] [--logo-ink:var(--color-white)]"
+            >
+              <span
+                data-intro-part="isotipo"
+                class="absolute left-1/2 top-1/2 h-full -translate-x-1/2 -translate-y-1/2"
+              >
+                <Logo variant="isotipo" class="h-full" />
+              </span>
+              <span
+                data-intro-part="wordmark"
+                class="block h-full [&>svg]:block [&>svg]:h-full [&>svg]:w-auto"
+              />
+            </div>
+          </div>
+        </template>
+      )
+    }
+    <script>
+      import { initMotion } from "../scripts/motion/index";
+      initMotion();
+    </script>
   </body>
 </html>

@@ -1,65 +1,79 @@
 ---
+/**
+ * The closing call to action and the page's one conversion: on ink, the
+ * headline (its last word in lime), the intro and a link back to the product
+ * tour, beside the invitation-request form on a solid navy panel.
+ *
+ * The form is a contract with `functions/api/request-invite.js`: its field
+ * `name`s, the honeypot (`website`, off-screen for people, present for bots)
+ * and the endpoint must not change. The script below swaps the form for the
+ * success panel on a saved lead, and shows `#cta-error` on any failure. The
+ * palette has no red, so the error is told apart by shape: a "!" in a lime
+ * circle on a panel with a lilac border.
+ *
+ * A violet glow sits at the section's foot and bleeds into the footer, so the
+ * footer's giant wordmark rises out of it. The section clips only sideways for
+ * that reason. `data-motion="closing"` lets `closing.ts` grow the glow in as
+ * the section enters; without it the glow is simply there.
+ */
 import Eyebrow from "./Eyebrow.astro";
 import { cta } from "../data/cta";
+import { site } from "../data/site";
 
-const labelClass =
-  "text-[11px] font-semibold uppercase tracking-[1px] text-lilac-200";
+const labelClass = "text-sm font-medium text-white/90";
 const fieldClass =
-  "h-11 rounded-[10px] border border-white/20 bg-white/10 px-3.5 text-sm text-white outline-none transition placeholder:text-white/50 focus:border-white focus:bg-white/20 focus:ring-[3px] focus:ring-white/10";
+  "h-12 w-full min-w-0 rounded-tile border-[1.5px] border-white/45 bg-ink/40 px-3.5 text-base text-white transition-colors placeholder:text-white/55 focus:border-white";
 // Dropdown options render on the browser's (light) menu, so force dark text.
-const selectClass = `${fieldClass} [&>option]:text-lilac-900`;
+const selectClass = `${fieldClass} [&>option]:text-navy`;
 ---
 
 <section
   id="solicitar"
-  class="relative overflow-hidden px-6 text-white"
-  style="background: linear-gradient(135deg, var(--color-lilac-700) 0%, var(--color-lilac-800) 100%);"
+  data-nav="dark"
+  data-motion="closing"
+  aria-labelledby="cta-heading"
+  class="relative overflow-x-clip bg-ink pt-[clamp(96px,12vw,180px)] pb-[clamp(48px,6vw,80px)] text-white"
 >
-  {/* Ambient glows (decorative) */}
   <div
     aria-hidden="true"
-    class="pointer-events-none absolute -left-[100px] -top-[100px] h-[360px] w-[360px] rounded-full"
-    style="background: radial-gradient(circle, rgba(212,188,222,0.24) 0%, transparent 70%);"
-  >
-  </div>
-  <div
-    aria-hidden="true"
-    class="pointer-events-none absolute -bottom-[100px] -right-[100px] h-[380px] w-[380px] rounded-full"
-    style="background: radial-gradient(circle, rgba(174,150,208,0.20) 0%, transparent 70%);"
+    data-closing-glow
+    class="pointer-events-none absolute -bottom-[30vw] left-[5vw] h-[60vw] w-[90vw] rounded-full bg-radial from-violet to-transparent to-62% opacity-95 blur-[70px] will-change-transform"
   >
   </div>
 
   <div
-    class="relative z-[1] mx-auto grid max-w-[1140px] items-center gap-9 py-20 min-[820px]:grid-cols-2 min-[820px]:gap-[60px]"
+    class="relative mx-auto grid max-w-[1440px] items-start gap-[clamp(32px,5vw,80px)] px-[max(5vw,16px)] min-[900px]:grid-cols-[minmax(0,1fr)_minmax(0,0.9fr)]"
   >
-    {/* Pitch */}
     <div>
       <Eyebrow tone="light">{cta.eyebrow}</Eyebrow>
       <h2
-        class="mb-4 mt-3 font-display text-[clamp(2rem,4.5vw,2.75rem)] font-normal leading-[1.15] tracking-[-0.01em] text-white"
+        id="cta-heading"
+        class="mt-5 text-[clamp(44px,7vw,104px)] leading-[0.98] font-semibold tracking-[-0.04em] text-white"
       >
-        {cta.title}
+        {cta.titleLead}
+        <span class="text-lime">{cta.titleAccent}</span>
       </h2>
-      <p class="mb-[22px] max-w-[460px] text-base leading-[1.6] text-lilac-200">
+      <p
+        class="mt-6 max-w-[30em] text-[clamp(17px,1.4vw,20px)] font-light text-white/85"
+      >
         {cta.intro}
       </p>
-      <p class="text-[13px] text-lilac-300">
+      <p class="mt-6 text-[15px] text-white/75">
         {cta.secondaryPre}<a
           href={cta.secondaryHref}
-          class="text-white underline underline-offset-2 hover:text-lilac-100"
+          class="text-white underline underline-offset-4 transition-colors hover:text-lime"
           >{cta.secondaryLink}</a
         >.
       </p>
     </div>
 
-    {/* Form — glass card */}
     <form
       id="cta-form"
-      class="rounded-[24px] border border-white/15 bg-white/[0.07] p-7 backdrop-blur-[10px]"
+      class="relative rounded-card border border-white/10 bg-navy p-[clamp(22px,3vw,36px)]"
       novalidate={false}
     >
       <div id="cta-body">
-        {/* Honeypot — bots fill this; humans never see or tab to it. */}
+        {/* Honeypot: bots fill this; people never see or tab to it. */}
         <div class="absolute left-[-9999px]" aria-hidden="true">
           <label
             >No completar<input
@@ -70,12 +84,12 @@ const selectClass = `${fieldClass} [&>option]:text-lilac-900`;
             /></label
           >
         </div>
-        <h3 class="mb-4 text-base font-semibold text-white">
+        <h3 class="mb-5 text-xl font-semibold text-white">
           {cta.formHeading}
         </h3>
 
-        <div class="flex flex-col gap-3.5">
-          <div class="flex flex-col gap-[5px]">
+        <div class="flex flex-col gap-4">
+          <div class="flex flex-col gap-1.5">
             <label class={labelClass} for="cta-nombre">Nombre</label>
             <input
               class={fieldClass}
@@ -87,8 +101,8 @@ const selectClass = `${fieldClass} [&>option]:text-lilac-900`;
             />
           </div>
 
-          <div class="grid grid-cols-2 gap-2.5">
-            <div class="flex flex-col gap-[5px]">
+          <div class="grid grid-cols-2 gap-3">
+            <div class="flex min-w-0 flex-col gap-1.5">
               <label class={labelClass} for="cta-whatsapp">WhatsApp</label>
               <input
                 class={fieldClass}
@@ -99,7 +113,7 @@ const selectClass = `${fieldClass} [&>option]:text-lilac-900`;
                 placeholder="+506 …"
               />
             </div>
-            <div class="flex flex-col gap-[5px]">
+            <div class="flex min-w-0 flex-col gap-1.5">
               <label class={labelClass} for="cta-pais">País</label>
               <select class={selectClass} id="cta-pais" name="pais" required>
                 <option value="" disabled selected>Elegí…</option>
@@ -108,7 +122,7 @@ const selectClass = `${fieldClass} [&>option]:text-lilac-900`;
             </div>
           </div>
 
-          <div class="flex flex-col gap-[5px]">
+          <div class="flex flex-col gap-1.5">
             <label class={labelClass} for="cta-negocio"
               >Nombre del negocio</label
             >
@@ -122,15 +136,15 @@ const selectClass = `${fieldClass} [&>option]:text-lilac-900`;
             />
           </div>
 
-          <div class="grid grid-cols-2 gap-2.5">
-            <div class="flex flex-col gap-[5px]">
+          <div class="grid grid-cols-2 gap-3">
+            <div class="flex min-w-0 flex-col gap-1.5">
               <label class={labelClass} for="cta-rubro">Rubro</label>
               <select class={selectClass} id="cta-rubro" name="rubro" required>
                 <option value="" disabled selected>Elegí…</option>
                 {cta.rubros.map((r) => <option>{r}</option>)}
               </select>
             </div>
-            <div class="flex flex-col gap-[5px]">
+            <div class="flex min-w-0 flex-col gap-1.5">
               <label class={labelClass} for="cta-equipo">Equipo</label>
               <select
                 class={selectClass}
@@ -146,7 +160,7 @@ const selectClass = `${fieldClass} [&>option]:text-lilac-900`;
 
           <button
             type="submit"
-            class="mt-1.5 inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-white px-3.5 py-3.5 text-[15px] font-semibold text-lilac-700 transition hover:-translate-y-px hover:bg-lilac-150"
+            class="mt-2 inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-lime px-6 text-base font-semibold text-navy transition-colors duration-300 hover:bg-white disabled:cursor-wait disabled:opacity-70"
           >
             {cta.submit}
             <svg
@@ -164,29 +178,39 @@ const selectClass = `${fieldClass} [&>option]:text-lilac-900`;
               ></path>
             </svg>
           </button>
-          <p class="mt-3 text-center text-[11px] text-lilac-300">{cta.note}</p>
-          <p
+          <p class="text-center text-sm text-white/75">{cta.note}</p>
+          {
+            /* No red in the palette: the mark and the border carry the state. */
+          }
+          <div
             id="cta-error"
             hidden
-            class="mt-2 text-center text-[12px] text-[#ffb9c4]"
+            role="alert"
+            class="flex items-start gap-3 rounded-2xl border-2 border-lilac p-4 text-[15px] text-white"
           >
-            No se pudo enviar. Probá de nuevo o escribinos a
-            info@agendalila.com.
-          </p>
+            <span
+              aria-hidden="true"
+              class="flex size-6 shrink-0 items-center justify-center rounded-full bg-lime text-sm font-bold text-navy"
+              >!</span
+            >
+            <p>
+              No se pudo enviar. Probá de nuevo o escribinos a {site.email}.
+            </p>
+          </div>
         </div>
       </div>
 
-      {/* Success state — revealed on submit */}
+      {/* Success state, revealed on a saved lead */}
       <div id="cta-success" hidden class="px-2 py-8 text-center">
         <div
-          class="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-white/15"
+          class="mx-auto mb-5 flex size-16 items-center justify-center rounded-full bg-lime text-navy"
         >
           <svg
             width="32"
             height="32"
             viewBox="0 0 24 24"
             fill="none"
-            stroke="white"
+            stroke="currentColor"
             stroke-width="2.5"
             stroke-linecap="round"
             stroke-linejoin="round"
@@ -195,10 +219,10 @@ const selectClass = `${fieldClass} [&>option]:text-lilac-900`;
             <path d="M5 12l5 5L20 7"></path>
           </svg>
         </div>
-        <h3 class="mb-2 font-display text-2xl font-normal text-white">
+        <h3 class="mb-2 text-2xl font-semibold text-white">
           {cta.successTitle}
         </h3>
-        <p class="mx-auto max-w-[320px] text-sm leading-[1.55] text-lilac-200">
+        <p class="mx-auto max-w-[320px] text-base text-white/85">
           {cta.successBody}
         </p>
       </div>

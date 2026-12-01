@@ -1,261 +1,146 @@
 ---
+/**
+ * The hero, the first screen: on navy with a violet glow, the headline (its
+ * closing phrase in lime), the lede, the two calls to action and the access
+ * note on the left; on the right a phone showing one day of the agenda, with
+ * the brand's lime squiggle behind it, a scalloped badge and a sparkle.
+ *
+ * Mobile first: one column, headline above the phone. From 900px the two
+ * columns sit side by side, the copy column wider.
+ *
+ * Complete without JavaScript. The `data-hero-*` attributes are the hooks the
+ * hero's motion (`src/scripts/motion/hero.ts`) animates: the headline's lines
+ * rise in turn, then the rest enters; scrolling away drifts the phone and
+ * swells the glow. That module alone hides anything, and only when it runs.
+ */
 import { hero } from "../data/hero";
 import Eyebrow from "./Eyebrow.astro";
+import ScallopBadge from "./ScallopBadge.astro";
+import Sparkle from "./Sparkle.astro";
+import PhoneFrame from "./PhoneFrame.astro";
+import HeroAgendaMock from "./feature-mocks/HeroAgendaMock.astro";
+
+const glow =
+  "pointer-events-none absolute rounded-full bg-radial to-transparent blur-[70px]";
+// Each line clips its own text, so the text can rise into view from below it.
+// The padding clears Outfit's descenders at `leading-none`; the negative
+// margin gives the extra back, so the lines keep their spacing.
+const line = "-mb-[0.08em] block overflow-hidden pb-[0.14em]";
 ---
 
-<section id="top" class="relative overflow-hidden">
-  {/* Ambient warm-lilac glow — subtle, NOT an AI purple→blue gradient */}
+<section
+  id="top"
+  data-nav="dark"
+  data-motion="hero"
+  aria-labelledby="hero-heading"
+  class="relative overflow-hidden bg-navy pt-[120px] pb-[72px] text-white"
+>
   <div
     aria-hidden="true"
-    class="pointer-events-none absolute inset-0 -z-10"
-    style="background:
-      radial-gradient(circle at 80% 10%, rgba(174,150,208,0.22), transparent 55%),
-      radial-gradient(circle at 15% 90%, rgba(212,188,222,0.30), transparent 50%);"
+    data-hero-glow
+    class:list={[
+      glow,
+      "-top-[10vw] -right-[14vw] size-[62vw] max-h-[900px] max-w-[900px] from-violet to-66% opacity-90 will-change-transform",
+    ]}
+  >
+  </div>
+  <div
+    aria-hidden="true"
+    class:list={[
+      glow,
+      "-bottom-[18vw] -left-[12vw] size-[40vw] from-lilac to-70% opacity-35",
+    ]}
   >
   </div>
 
   <div
-    class="mx-auto grid max-w-6xl items-center gap-12 px-5 py-16 md:py-24 lg:grid-cols-[1.05fr_1fr]"
+    class="relative mx-auto grid max-w-[1440px] items-center gap-[clamp(24px,4vw,64px)] px-[max(5vw,16px)] min-[900px]:min-h-[min(78svh,760px)] min-[900px]:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)]"
   >
-    {/* ── Left: copy ── */}
     <div>
-      <Eyebrow>{hero.eyebrow}</Eyebrow>
+      <div data-hero-in>
+        <Eyebrow tone="light">{hero.eyebrow}</Eyebrow>
+      </div>
 
       <h1
-        class="mt-4 font-display text-[clamp(2.1rem,5.2vw,3.6rem)] leading-[1.05] text-lilac-900"
+        id="hero-heading"
+        class="mt-[22px] mb-[26px] text-[clamp(40px,6.4vw,92px)] leading-none font-semibold tracking-[-0.035em] text-white"
       >
-        {hero.headingLead}{" "}
-        <em
-          class="not-italic text-lilac-700"
-          style="background-image:linear-gradient(transparent 62%, color-mix(in srgb, var(--brand-decor) 42%, transparent) 0);"
-          >{hero.headingAccent}</em
-        >.
+        {
+          hero.headingLead.map((text) => (
+            <>
+              <span class={line}>
+                <span data-hero-line class="inline-block">
+                  {text}
+                </span>
+              </span>{" "}
+            </>
+          ))
+        }
+        <span class={line}>
+          <span data-hero-line class="inline-block text-lime"
+            >{hero.headingAccent}.</span
+          >
+        </span>
       </h1>
 
-      <p class="mt-5 max-w-xl text-lg leading-relaxed text-lilac-800/85">
+      <p
+        data-hero-in
+        class="max-w-[34em] text-[clamp(17px,1.5vw,20px)] font-light text-white/85"
+      >
         {hero.lede}
       </p>
 
-      {/* Rubro chips — signal who it's for (incl. Barberías) in 5 seconds */}
-      <ul class="mt-6 flex flex-wrap gap-2" aria-label="Para qué negocios">
-        {
-          hero.rubros.map((r) => (
-            <li class="rounded-full border border-lilac-300 bg-white/60 px-3.5 py-1.5 text-sm font-medium text-lilac-700">
-              {r}
-            </li>
-          ))
-        }
-      </ul>
-
-      <div class="mt-8 flex flex-wrap items-center gap-3">
+      <div data-hero-in class="mt-8 flex flex-wrap gap-3">
         <a
           href={hero.ctaPrimary.href}
-          class="inline-flex items-center gap-1.5 rounded-full bg-lilac-700 px-6 py-3 text-base font-semibold text-white transition-colors hover:bg-lilac-800"
+          class="inline-flex min-h-12 items-center rounded-full bg-lime px-6 text-base font-semibold text-navy transition-transform duration-500 ease-brand hover:-translate-y-0.5"
         >
           {hero.ctaPrimary.label}
-          <svg
-            width="15"
-            height="15"
-            viewBox="0 0 16 16"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="1.6"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            aria-hidden="true"
-          >
-            <line x1="3" y1="8" x2="13" y2="8"></line>
-            <path d="M9 4L13 8L9 12"></path>
-          </svg>
         </a>
         <a
           href={hero.ctaGhost.href}
-          class="inline-flex items-center rounded-full border border-lilac-300 px-6 py-3 text-base font-semibold text-lilac-700 transition-colors hover:bg-lilac-100"
+          class="inline-flex min-h-12 items-center rounded-full px-6 text-base font-semibold text-white shadow-outline transition-transform duration-500 ease-brand hover:-translate-y-0.5"
         >
           {hero.ctaGhost.label}
         </a>
       </div>
 
-      <p class="mt-6 flex items-center gap-2 text-sm text-lilac-700/70">
-        <svg
-          width="16"
-          height="16"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="2"
-          stroke-linecap="round"
-          stroke-linejoin="round"
-          aria-hidden="true"
-        >
-          <circle cx="12" cy="12" r="9"></circle>
-          <path d="M9 12l2 2 4-4"></path>
-        </svg>
-        <span set:html={hero.meta} />
+      <p data-hero-in class="mt-[18px] text-sm text-white/70">
+        {hero.meta}
       </p>
     </div>
 
     {
-      /* ── Right: layered peek into the real product ──
-        Desktop: tile-1 in flow + tiles 2/3 absolute, overlapping, rotated,
-        hover-lift (matches the Claude Design composition). Mobile: clean
-        vertical stack (no overflow). Decorative → aria-hidden. */
+      /* The phone is a picture of the product: hidden from assistive tech,
+        which reads the same promise in the copy beside it. */
     }
     <div
       aria-hidden="true"
-      class="relative mx-auto w-full max-w-[460px] lg:mx-0 lg:min-h-[500px]"
+      data-hero-stage
+      class="relative mt-6 w-[min(280px,78vw)] justify-self-center min-[900px]:mt-0 min-[900px]:w-[min(340px,100%)]"
     >
-      <div class="flex flex-col gap-4 lg:block lg:gap-0">
-        {/* Tile 1 — today's agenda (base) */}
-        <div
-          class="relative z-30 rounded-2xl border border-lilac-200 bg-white p-5 shadow-[var(--shadow-lg)] lg:w-[300px]"
-        >
-          <p
-            class="text-[9px] font-bold uppercase tracking-[0.16em] text-lilac-700/55"
-          >
-            Citas hoy · martes 17
-          </p>
-          <div
-            class="mt-1 text-[44px] font-extrabold leading-none tracking-[-0.04em] text-lilac-900"
-          >
-            12
-          </div>
-          <div class="mt-2 flex gap-4 text-xs text-lilac-700/70">
-            <span class="flex items-center gap-1.5">
-              <span class="inline-block h-2 w-2 rounded-full bg-lilac-500"
-              ></span>8 completadas</span
-            >
-            <span class="flex items-center gap-1.5">
-              <span class="inline-block h-2 w-2 rounded-full bg-lilac-200"
-              ></span>4 pendientes</span
-            >
-          </div>
-          <div class="my-3 h-px bg-lilac-200"></div>
-          <p
-            class="text-[9px] font-bold uppercase tracking-[0.16em] text-lilac-700/50"
-          >
-            Próxima
-          </p>
-          <div class="mt-1.5 flex items-center gap-3">
-            <div class="min-w-0 flex-1">
-              <div class="text-sm font-semibold text-lilac-900">
-                Mariana Castro
-              </div>
-              <div class="truncate text-xs text-lilac-700/70">
-                Pestañas voluminosas · Estefanía
-              </div>
-            </div>
-            <span
-              class="rounded-full bg-lilac-700/10 px-2.5 py-1 text-[11px] font-semibold text-lilac-700"
-              >14:00</span
-            >
-          </div>
-        </div>
+      <svg
+        data-hero-squiggle
+        viewBox="0 0 400 400"
+        class="absolute -top-[14%] -left-1/4 z-0 w-[150%] overflow-visible"
+      >
+        <path
+          d="M30 300 C 60 120, 220 60, 300 140 S 260 330, 180 270 S 200 80, 370 60"
+          class="fill-none stroke-lime stroke-[26] [stroke-linecap:round]"
+        ></path>
+      </svg>
 
-        {/* Tile 2 — WhatsApp reminder (overlap, +2°) */}
-        <div
-          class="relative z-40 rounded-2xl border border-lilac-200 bg-white p-4 shadow-[var(--shadow-xl)] transition-transform duration-300 hover:-translate-y-1 lg:absolute lg:top-[44%] lg:-right-3 lg:w-[248px] lg:rotate-2"
-        >
-          <p
-            class="mb-2 text-[9px] font-bold uppercase tracking-[0.16em] text-lilac-700/55"
-          >
-            Recordatorio · 18:00
-          </p>
-          <div
-            class="rounded-2xl px-3 py-2.5 text-xs leading-relaxed"
-            style="background:#d3f9d8;color:#1d4b2d;"
-          >
-            Hola Mariana 💜 te recordamos tu cita mañana a las 14:00 en
-            Amorelila. ¡Te esperamos!
-          </div>
-          <div class="mt-1.5 text-right text-[10px] text-lilac-700/55">
-            Enviado por AgendaLila
-          </div>
-        </div>
+      <ScallopBadge
+        data-hero-badge
+        text={hero.badge}
+        tone="lime"
+        class="bottom-10 -left-[34px] z-30 size-[104px] text-[13px] min-[900px]:bottom-14 min-[900px]:-left-[58px] min-[900px]:size-32 min-[900px]:text-[15px]"
+      />
+      <Sparkle class="absolute top-[8%] -right-[18px] z-30 size-7 text-lime" />
 
-        {/* Tile 3 — branded booking page, richer (overlap, -2°) */}
-        <div
-          class="relative z-20 rounded-2xl border border-lilac-200 bg-white p-4 shadow-[var(--shadow-xl)] transition-transform duration-300 hover:-translate-y-1 lg:absolute lg:-bottom-3 lg:-left-3 lg:w-[252px] lg:-rotate-2"
-        >
-          <p
-            class="text-[9px] font-bold uppercase tracking-[0.16em] text-lilac-700/55"
-          >
-            Tu página · book/amorelila
-          </p>
-          {/* salon header */}
-          <div class="mt-2 flex items-center gap-2">
-            <span
-              class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full font-display text-base lowercase text-white"
-              style="background:var(--brand);">a</span
-            >
-            <div class="min-w-0">
-              <div
-                class="truncate font-display text-sm leading-none text-lilac-700"
-              >
-                Amorelila Estética
-              </div>
-              <div class="mt-0.5 text-[9px] text-lilac-700/55">
-                Curridabat · San José
-              </div>
-            </div>
-          </div>
-          {/* services */}
-          <div
-            class="relative mt-2.5 overflow-hidden rounded-lg bg-lilac-50 p-2"
-          >
-            <span
-              class="absolute left-0 top-0 h-[3px] w-6"
-              style="background:var(--service-pestanas);"></span>
-            <div class="text-[11px] font-semibold text-lilac-900">
-              Extensión de pestañas
-            </div>
-            <div
-              class="mt-0.5 flex justify-between text-[10px] text-lilac-700/70"
-            >
-              <span>90 min</span><span class="font-semibold text-lilac-700"
-                >₡24.300</span
-              >
-            </div>
-          </div>
-          <div
-            class="relative mt-1.5 overflow-hidden rounded-lg bg-lilac-50 p-2"
-          >
-            <span
-              class="absolute left-0 top-0 h-[3px] w-6"
-              style="background:var(--service-faciales);"></span>
-            <div class="text-[11px] font-semibold text-lilac-900">
-              Limpieza facial
-            </div>
-            <div
-              class="mt-0.5 flex justify-between text-[10px] text-lilac-700/70"
-            >
-              <span>75 min</span><span class="font-semibold text-lilac-700"
-                >₡16.950</span
-              >
-            </div>
-          </div>
-          {/* reserve button */}
-          <div
-            class="mt-2.5 flex h-8 items-center justify-center gap-1 rounded-lg text-[11px] font-semibold text-white"
-            style="background:var(--brand);"
-          >
-            Reservar
-            <svg
-              width="12"
-              height="12"
-              viewBox="0 0 16 16"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="1.8"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              aria-hidden="true"
-              ><line x1="3" y1="8" x2="13" y2="8"></line><path
-                d="M9 4L13 8L9 12"></path></svg
-            >
-          </div>
-        </div>
-      </div>
+      <PhoneFrame data-hero-phone class="z-20">
+        <HeroAgendaMock />
+      </PhoneFrame>
     </div>
   </div>
 </section>

@@ -10,6 +10,8 @@ Invitation-only product → the landing's job is to tell the story and capture a
 - **[Tailwind CSS](https://tailwindcss.com/)** — via `@tailwindcss/vite`
 - **[@astrojs/sitemap](https://docs.astro.build/en/guides/integrations-guide/sitemap/)**
 - **[Cloudflare Workers](https://developers.cloudflare.com/workers/)** — two Workers (dev, prod) serve the build as static assets and run the request form's function; leads go to [D1](https://developers.cloudflare.com/d1/). Configuration: `wrangler.jsonc`.
+- **[GSAP](https://gsap.com/)** — with ScrollTrigger, scroll-driven motion ([ADR 0002](docs/adr/0002-rebrand-and-scroll-motion.md))
+- **[Lenis](https://lenis.darkroom.engineering/)** — smooth scrolling ([ADR 0002](docs/adr/0002-rebrand-and-scroll-motion.md))
 - **TypeScript** — strict
 
 Versions: `package.json`; Node: `.node-version`.
@@ -107,7 +109,17 @@ Logs are also kept in the Cloudflare dashboard, on each Worker's Observability t
 
 ### Social image and icons
 
-No image tooling is installed. `public/og-image.jpg` (1200×630), `public/favicon.png` (64×64) and `public/apple-touch-icon.png` (180×180) are screenshots of temporary pages built with the brand fonts and colors. To redo one: add a page under `src/pages/`, run the dev server, screenshot the page at the target size with a headless browser, save the image to `public/`, and delete the page.
+The icons and logos come from the brand's SVGs in `docs/brand/logos/`. `public/favicon.svg` is the isotipo tile (`agenda-lila-23.svg`) with its fills written inline. The raster files are browser screenshots, since the project has no image dependency:
+
+| File                                                        | Size      | Source                                                       |
+| ----------------------------------------------------------- | --------- | ------------------------------------------------------------ |
+| `public/favicon.png`, `icon-192.png`, `icon-512.png`        | 180×180, 192×192, 512×512 | `favicon.svg`, on a transparent ground |
+| `public/apple-touch-icon.png`                               | 180×180   | the tile's "al" on a full-bleed lilac square (iOS rounds it) |
+| `public/logos/logo-wordmark-{dark,white,lilac}.png`         | 800×406   | `agenda-lila-22`, `-28`, `-30`                               |
+| `public/logos/logo-icon-{lilac,white}.png`                  | 192×155   | `agenda-lila-24`, `-31`                                      |
+| `public/og-image.jpg`                                       | 1200×630  | navy, the violet glow, the white wordmark and the hero's `h1` |
+
+The `logos/*.png` files are kept only so links from other sites keep working; the page inlines the SVGs (`src/components/Logo.astro`). To redo one: load an HTML page holding the SVG (or the card's markup, with Outfit embedded) in a headless browser at the target viewport, and screenshot it with a transparent background (JPEG for the card) straight into `public/`.
 
 ## Conventions
 

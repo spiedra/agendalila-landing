@@ -1,50 +1,76 @@
 ---
+/**
+ * The founder story, the page's main trust signal: Estefanía's portrait in a
+ * rounded frame with a scalloped "made from a real studio" badge, then her
+ * quote, her account in the first person, and her signature, on navy with a
+ * violet glow behind the photo.
+ *
+ * Complete without script. `data-motion="fill"` on the quote lets
+ * `fill-text.ts` fade its words in as it scrolls; `data-motion="founder"` on
+ * the section lets `founder.ts` drift the photo inside its frame. The photo is
+ * taller than the frame so that drift never shows an empty edge.
+ */
 import Eyebrow from "./Eyebrow.astro";
+import ScallopBadge from "./ScallopBadge.astro";
 import { founder } from "../data/founder";
 ---
 
-<section id="historia" class="bg-lilac-100 px-6 py-20">
+<section
+  id="historia"
+  data-nav="dark"
+  data-motion="founder"
+  aria-labelledby="founder-heading"
+  class="relative overflow-hidden bg-navy py-[clamp(96px,12vw,180px)] text-white"
+>
   <div
-    class="mx-auto grid max-w-[1140px] items-center gap-7 md:grid-cols-[0.9fr_1.1fr] md:gap-[60px]"
+    aria-hidden="true"
+    class="pointer-events-none absolute -top-[180px] -left-[200px] size-[620px] rounded-full bg-radial from-violet to-transparent to-66% opacity-60 blur-[70px]"
   >
-    {/* Photo — 4:5 portrait crop */}
-    <div
-      class="aspect-[4/5] w-full overflow-hidden rounded-[28px] shadow-[var(--shadow-lg)]"
-    >
-      <img
-        src={founder.photo}
-        alt={founder.alt}
-        width="800"
-        height="1000"
-        loading="lazy"
-        decoding="async"
-        class="h-full w-full object-cover"
+  </div>
+
+  <div
+    class="relative mx-auto grid max-w-[1440px] items-center gap-[clamp(32px,5vw,88px)] px-[max(5vw,16px)] md:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)]"
+  >
+    <div class="relative">
+      <div class="aspect-[4/5] overflow-hidden rounded-portrait">
+        <img
+          src={founder.photo}
+          alt={founder.alt}
+          width="800"
+          height="1000"
+          loading="lazy"
+          decoding="async"
+          data-founder-photo
+          class="block h-[120%] w-full object-cover"
+        />
+      </div>
+      <ScallopBadge
+        text={founder.badge}
+        tone="lilac"
+        class="-top-[30px] right-[-8px] size-[132px] text-[13px] md:-right-[30px]"
       />
     </div>
 
-    {/* Story */}
     <div>
-      <Eyebrow>{founder.eyebrow}</Eyebrow>
+      <Eyebrow tone="light">{founder.eyebrow}</Eyebrow>
       <h2
-        class="mb-[22px] mt-3.5 font-display text-[clamp(1.75rem,3.5vw,2.375rem)] font-normal leading-[1.15] tracking-[-0.01em] text-lilac-900"
+        id="founder-heading"
+        data-motion="fill"
+        class="mt-5 mb-7 text-[clamp(1.875rem,3.8vw,3.5rem)] leading-[1.05] font-semibold tracking-[-0.03em] text-white"
       >
         {founder.quote}
       </h2>
       {
         founder.paragraphs.map((p) => (
-          <p class="mb-3.5 text-base leading-[1.7] text-lilac-800">{p}</p>
+          <p class="mt-3.5 max-w-[36em] font-light text-white/85">{p}</p>
         ))
       }
-      <div class="mt-[22px] flex items-center gap-3">
-        <span class="font-display text-[22px] text-lilac-700"
+      <p class="mt-7">
+        <span class="block text-lg font-semibold text-white"
           >{founder.name}</span
         >
-        <span
-          class="border-l-2 border-lilac-500 pl-3 text-xs text-lilac-700/70"
-        >
-          {founder.role}
-        </span>
-      </div>
+        <span class="block text-sm text-white/75">{founder.role}</span>
+      </p>
     </div>
   </div>
 </section>

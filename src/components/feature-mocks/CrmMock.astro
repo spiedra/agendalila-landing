@@ -1,48 +1,68 @@
 ---
-// CRM feature mock — a client record with fields and tags.
-const fields = [
-  { lbl: "Última visita", v: "17 mar · pestañas" },
-  { lbl: "Servicios favoritos", v: "Pestañas, cejas" },
-  { lbl: "Total gastado", v: "₡412.000" },
-  { lbl: "Cumpleaños", v: "3 de julio" },
+/**
+ * The Clientes feature's phone screen: one client's record in the app, with
+ * her tags (VIP, an allergy, a preference, a birthday), a note the team keeps,
+ * what she has spent and her last visits.
+ *
+ * Fill a `PhoneFrame`'s slot with it: it lays itself out over the whole screen
+ * and keeps its top clear of the notch. The client is fictional and every
+ * service is one an aesthetics studio offers. "Clienta" is the app's own UI
+ * wording, which mock copy may use (`content.md` § Voice).
+ */
+const TAGS = ["Alérgica al látex", "Prefiere natural", "Cumple 3 jul"];
+
+const VISITS = [
+  { service: "Pestañas voluminosas", date: "17 mar" },
+  { service: "Diseño de cejas", date: "24 feb" },
+  { service: "Limpieza facial", date: "30 ene" },
 ];
-const tags = ["VIP", "Alérgica al látex", "Prefiere natural"];
 ---
 
-<div
-  class="w-full max-w-[320px] rounded-2xl bg-white px-5 py-[18px] shadow-[var(--shadow-md)]"
->
-  <div class="mb-3.5 flex items-center gap-3 border-b border-lilac-200 pb-3.5">
-    <div
-      class="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-lilac-700 font-semibold text-white"
+<div class="absolute inset-0 flex flex-col gap-2.5 bg-white px-4 pt-12 pb-4">
+  <div class="flex items-center gap-3">
+    <span
+      class="grid size-12 flex-none place-items-center rounded-full bg-lilac text-base font-semibold"
+      >MC</span
     >
-      MC
-    </div>
-    <div>
-      <div class="text-sm font-semibold text-lilac-900">Mariana Castro</div>
-      <div class="text-[11px] text-lilac-700/70">
-        Clienta desde abril 2025 · 14 visitas
-      </div>
-    </div>
+    <span class="min-w-0">
+      <b class="block text-base font-semibold">Mariana Castro</b>
+      <small class="text-xs text-navy/70">Clienta desde 2025 · 14 visitas</small
+      >
+    </span>
   </div>
-  {
-    fields.map((f) => (
-      <div class="flex justify-between py-1.5 text-xs">
-        <span class="text-lilac-700/70">{f.lbl}</span>
-        <span class="font-medium text-lilac-900">{f.v}</span>
-      </div>
-    ))
-  }
-  <div class="mt-2 flex flex-wrap gap-1">
+
+  <div class="flex flex-wrap gap-1">
+    <span class="rounded-full bg-lime px-2.5 py-[3px] text-[11px] font-semibold"
+      >VIP</span
+    >
     {
-      tags.map((t) => (
-        <span
-          class="rounded-full px-2 py-[3px] text-[10px] font-medium text-lilac-700"
-          style="background:color-mix(in srgb, var(--brand-decor) 18%, white);"
-        >
-          {t}
+      TAGS.map((tag) => (
+        <span class="rounded-full bg-mist px-2.5 py-[3px] text-[11px] font-semibold">
+          {tag}
         </span>
       ))
     }
   </div>
+
+  <div class="rounded-2xl bg-mist p-3">
+    <b class="font-semibold">Nota</b><br />
+    <small class="text-xs text-navy/70"
+      >Le gusta el café sin azúcar. Prefiere la camilla junto a la ventana.</small
+    >
+  </div>
+
+  <div class="flex justify-between rounded-2xl bg-mist p-3">
+    <small class="text-xs text-navy/70">Total gastado</small>
+    <b class="font-semibold">₡412.000</b>
+  </div>
+
+  <b class="mt-1 font-semibold">Historial</b>
+  {
+    VISITS.map((visit) => (
+      <div class="flex justify-between rounded-tile border-[1.5px] border-navy/10 px-3 py-2.5">
+        <span>{visit.service}</span>
+        <small class="text-xs text-navy/70">{visit.date}</small>
+      </div>
+    ))
+  }
 </div>

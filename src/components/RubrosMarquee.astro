@@ -1,0 +1,44 @@
+---
+/**
+ * The rubros strip, right below the hero: a lime band naming the kinds of
+ * business AgendaLila is for, in large type, each followed by a sparkle.
+ *
+ * Two layers, one per audience. Assistive tech reads a visually hidden list of
+ * the rubros, once. Sighted visitors see the moving track, hidden from
+ * assistive tech because it repeats them: two identical halves, so the
+ * strip's motion (`src/scripts/motion/marquee.ts`) can loop by sliding one
+ * half's width. Each half names the rubros twice, so a half is wider than the
+ * widest screens and the loop never shows an empty end. Without that motion
+ * the strip is still and reads the same.
+ */
+import { hero } from "../data/hero";
+import Sparkle from "./Sparkle.astro";
+
+/** One half of the track: the rubros, twice over. */
+const half = [...hero.rubros, ...hero.rubros];
+---
+
+<div
+  data-nav="light"
+  data-motion="marquee"
+  class="overflow-hidden bg-lime py-[18px] text-[clamp(22px,3vw,40px)] font-semibold tracking-[-0.02em] whitespace-nowrap text-navy"
+>
+  <ul class="sr-only" aria-label={hero.rubrosLabel}>
+    {hero.rubros.map((rubro) => <li>{rubro}</li>)}
+  </ul>
+
+  <div
+    data-track
+    aria-hidden="true"
+    class="inline-flex gap-9 pr-9 will-change-transform"
+  >
+    {
+      [...half, ...half].map((rubro) => (
+        <span class="inline-flex items-center gap-9">
+          {rubro}
+          <Sparkle class="size-[0.7em]" />
+        </span>
+      ))
+    }
+  </div>
+</div>

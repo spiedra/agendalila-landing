@@ -1,47 +1,53 @@
 ---
+/**
+ * The credibility band under the rubros strip: the founder's photo and one
+ * line saying where AgendaLila was made, beside two plain figures from that
+ * same studio, set large so they read at a glance.
+ *
+ * Mobile first: the founder line, then each figure under it, stacked. From
+ * 900px the three sit in one row, the founder line wider. The figures start
+ * on the same line in both layouts, so their labels, which differ in length,
+ * hang from one edge. Static: no scroll motion.
+ */
 import { proof } from "../data/proof";
 ---
 
-{
-  /* Thin credibility band between the hero and the problem framing.
-    Desktop: founder lede + 2 stats in one row (1.4 / 1 / 1).
-    Mobile: lede spans full width, the two stats share the row below. */
-}
 <section
+  data-nav="light"
   aria-label="Hecho y usado en un salón real"
-  class="border-y border-lilac-200 bg-lilac-100"
+  class="bg-mist py-[clamp(48px,7vw,96px)] text-navy"
 >
   <div
-    class="mx-auto grid max-w-[1140px] grid-cols-2 items-center gap-x-8 gap-y-6 px-5 py-8 md:grid-cols-[1.4fr_1fr_1fr] md:gap-8"
+    class="mx-auto grid max-w-[1440px] items-start gap-x-[clamp(24px,4vw,64px)] gap-y-10 px-[max(5vw,16px)] min-[900px]:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)_minmax(0,1fr)]"
   >
     {/* Founder + provenance */}
-    <div class="col-span-2 flex items-center gap-3.5 md:col-span-1">
+    <div class="flex items-center gap-4">
       <img
         src={proof.founder.photo}
         alt={proof.founder.alt}
-        width="56"
-        height="56"
+        width="72"
+        height="72"
         loading="lazy"
         decoding="async"
-        class="h-14 w-14 shrink-0 rounded-full border-2 border-white object-cover shadow-[var(--shadow-sm)]"
+        class="size-[72px] shrink-0 rounded-full object-cover"
       />
-      <p class="text-sm leading-relaxed text-lilac-800">
-        {proof.ledePre}<strong class="font-semibold text-lilac-700"
+      <p class="max-w-[22em] text-base leading-snug text-navy/80">
+        {proof.ledePre}<strong class="font-semibold text-navy"
           >{proof.ledeStrong}</strong
         >{proof.ledePost}
       </p>
     </div>
 
-    {/* Honest stats */}
+    {/* Honest stats: the figure leads, its label hangs below. */}
     {
       proof.stats.map((stat) => (
-        <div>
-          <div class="text-[26px] font-bold leading-none tracking-[-0.04em] text-lilac-700">
+        <div class="flex flex-col gap-3">
+          <p class="text-[clamp(64px,8vw,88px)] leading-none font-semibold tracking-[-0.035em] text-navy">
             {stat.value}
-          </div>
-          <div class="mt-1 text-xs leading-snug text-lilac-700/70">
+          </p>
+          <p class="max-w-[18em] text-base leading-snug text-navy/80">
             {stat.label}
-          </div>
+          </p>
         </div>
       ))
     }

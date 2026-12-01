@@ -1,0 +1,124 @@
+---
+/**
+ * The hero's phone screen: one day of a studio's agenda in the app, with a
+ * new-booking notification over it. It shows the product at a glance, where
+ * `AgendaMock.astro` explains the agenda feature in detail.
+ *
+ * Fill a `PhoneFrame`'s slot with it: it lays itself out over the whole
+ * screen and keeps its top clear of the notch. Names are fictional and every
+ * service is one an aesthetics studio offers. The notification carries
+ * `data-hero-toast`, the hook the hero's motion drops it in by.
+ */
+
+/** One row of the day: a booking, or `free` for an open slot. */
+interface Slot {
+  time: string;
+  title: string;
+  detail: string;
+  /** The left edge's colour class, the service's mark in the app. */
+  edge?: string;
+  free?: boolean;
+}
+
+const DAYS = [
+  { label: "Lu", date: 1 },
+  { label: "Ma", date: 2, today: true },
+  { label: "Mi", date: 3 },
+  { label: "Ju", date: 4 },
+  { label: "Vi", date: 5 },
+];
+
+const SLOTS: readonly Slot[] = [
+  {
+    time: "9:00",
+    title: "Valeria M.",
+    detail: "Uñas acrílicas · 90 min",
+    edge: "border-violet",
+  },
+  {
+    time: "10:30",
+    title: "Diego R.",
+    detail: "Limpieza facial · 60 min",
+    edge: "border-navy",
+  },
+  {
+    time: "11:30",
+    title: "Hueco libre",
+    detail: "60 min disponibles",
+    free: true,
+  },
+  {
+    time: "12:30",
+    title: "Sofía A.",
+    detail: "Diseño de cejas · 45 min",
+    edge: "border-lilac",
+  },
+  {
+    time: "15:30",
+    title: "Camila P.",
+    detail: "Lifting de pestañas · 75 min",
+    edge: "border-lime",
+  },
+];
+---
+
+<div
+  data-hero-toast
+  class="absolute inset-x-3 top-11 z-20 flex items-center gap-2.5 rounded-2xl bg-navy px-3 py-2.5 text-xs text-white shadow-toast"
+>
+  <i
+    aria-hidden="true"
+    class="grid size-7 flex-none place-items-center rounded-icon bg-lime font-extrabold text-navy not-italic"
+    >+</i
+  >
+  <span><b>Nueva reserva</b><br />Camila · Pestañas · 15:30</span>
+</div>
+
+<div class="absolute inset-0 flex flex-col gap-2.5 px-4 pt-12 pb-4">
+  <div class="flex items-center justify-between">
+    <b class="text-lg font-semibold tracking-[-0.01em]">Martes 2</b>
+    <span
+      class="grid size-[30px] place-items-center rounded-full bg-lilac text-xs font-semibold"
+      >AL</span
+    >
+  </div>
+
+  <div class="grid grid-cols-5 gap-1.5 text-center text-[11px]">
+    {
+      DAYS.map((day) => (
+        <span
+          class:list={[
+            "rounded-chip py-1.5",
+            day.today ? "bg-violet text-white" : "bg-mist",
+          ]}
+        >
+          {day.label}
+          <b class="block text-[15px]">{day.date}</b>
+        </span>
+      ))
+    }
+  </div>
+
+  {
+    SLOTS.map((slot) => (
+      <div class="grid grid-cols-[44px_1fr] gap-2.5">
+        <time class="pt-2 text-xs font-medium whitespace-nowrap text-navy/60">
+          {slot.time}
+        </time>
+        <div
+          class:list={[
+            "rounded-tile px-3 py-2",
+            slot.free
+              ? "border-[1.5px] border-dashed border-lilac text-navy/60"
+              : ["border-l-4 bg-mist", slot.edge],
+          ]}
+        >
+          <b class="block text-[13px] font-semibold">{slot.title}</b>
+          <small class:list={["text-xs", !slot.free && "text-navy/70"]}>
+            {slot.detail}
+          </small>
+        </div>
+      </div>
+    ))
+  }
+</div>

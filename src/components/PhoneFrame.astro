@@ -1,0 +1,41 @@
+---
+/**
+ * A phone, drawn in CSS, framing one product mock as its screen: a dark bezel
+ * with 44px corners, a white screen with 35px corners inside it, and the
+ * notch over the screen's top edge. Its proportions are a modern phone's
+ * (9 : 18.5), so it takes its height from its width: size it with a width on
+ * the element around it, or through `class`.
+ *
+ * Default slot: the screen's content, a mock from `feature-mocks/`. The screen
+ * is `position: relative` and clips what overflows it, so a mock can lay
+ * itself out with `absolute inset-0`; keep its top ~48px clear of the notch.
+ * The frame is pure decoration around that mock and adds no text of its own.
+ * Any other attribute (a `data-*` hook for motion) is passed to the root.
+ */
+import type { HTMLAttributes } from "astro/types";
+
+interface Props extends HTMLAttributes<"div"> {
+  class?: string;
+}
+
+const { class: className, ...attributes } = Astro.props;
+---
+
+<div
+  class:list={[
+    "relative aspect-[9/18.5] rounded-phone bg-ink p-2.5 shadow-phone",
+    className,
+  ]}
+  {...attributes}
+>
+  <div
+    class="relative h-full overflow-hidden rounded-screen bg-white text-[13px] text-navy"
+  >
+    <div
+      aria-hidden="true"
+      class="absolute top-2.5 left-1/2 z-10 h-[26px] w-24 -translate-x-1/2 rounded-notch bg-ink"
+    >
+    </div>
+    <slot />
+  </div>
+</div>
