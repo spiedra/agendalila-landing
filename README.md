@@ -36,7 +36,7 @@ GitHub flow on `master`: local → pull request → `master` deploys **dev** →
 | Dev         | `agendalila-landing-dev`  | its `workers.dev` URL, behind Cloudflare Access                       | `agendalila-leads-dev`    | Every merge to `master` (`.github/workflows/deploy-dev.yml`)       |
 | Prod        | `agendalila-landing-prod` | https://agendalila.com (Custom Domain)                                | `agendalila-leads`        | **Deploy prod**, run by hand (`.github/workflows/deploy-prod.yml`) |
 
-Both Workers live in the Cloudflare account whose id, `3e7335746b2004d01df40c57db7916c2`, is pinned in `wrangler.jsonc`. A Wrangler login can see more than one account, so every command below that acts on Cloudflare runs after `npx wrangler login` and with `CLOUDFLARE_ACCOUNT_ID` set to that id (in bash, `export CLOUDFLARE_ACCOUNT_ID=3e7335746b2004d01df40c57db7916c2`). Dev is open only to the people its Cloudflare Access policy allows; the policy and the Custom Domain are dashboard settings, never set by a deploy.
+Both Workers live in the one Cloudflare account pinned as `account_id` in `wrangler.jsonc`. A Wrangler login can see more than one account, so every command below that acts on Cloudflare runs after `npx wrangler login` and with `CLOUDFLARE_ACCOUNT_ID` set to that id, as the first line of the command block in § Request form does. Dev is open only to the people its Cloudflare Access policy allows; the policy and the Custom Domain are dashboard settings, never set by a deploy.
 
 ### The flow
 
