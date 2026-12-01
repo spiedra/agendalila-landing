@@ -139,7 +139,7 @@ light and dark grounds:
 | 22           | wordmark, navy + lilac          | nav, footer, closing wordmark     |
 | 24           | isotipo "al", navy + lilac      | the intro                         |
 | 23, 25, 26   | isotipo on rounded tiles        | favicon, apple-touch, manifest    |
-| 27–31        | wordmark and isotipo variants   | kept for reference, not shipped   |
+| 27–31        | wordmark and isotipo variants   | kept for reference; 28, 30, 31 also feed the legacy `public/logos/*.png` URLs, kept so outside links keep working |
 
 The wordmark is the SVG, never re-typeset in a font. The isotipo appears in the
 intro and the icons, nowhere else on the page.
@@ -226,6 +226,11 @@ Content rules the mockup bent, which the build follows:
 
   The founder story's "cada clienta" stays: it is Estefanía describing her own
   studio, in her own words.
+- The Métricas description's "sin que tengas que sumar nada vos misma" is gendered
+  the same way and becomes "sin que tengas que sumar nada a mano" (found in the
+  plan audit).
+- The form's error state uses no colour outside the palette: it is told apart by
+  shape and a mark, not by red (found in the plan audit).
 
 ## Rules and documents that change
 
