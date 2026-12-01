@@ -173,7 +173,7 @@ Ported from Owlyon's, adapted to this build:
    **delete its DNS record** (the dashboard cannot add a Worker Custom Domain on a
    hostname that still has a CNAME), add it to `agendalila-landing-prod` as a Custom
    Domain. The gap between the last two is the only downtime. Check agendalila.com
-   serves the Worker (`/`, `/privacidad` → 308 `/privacidad/`, an unknown path →
+   serves the Worker (`/`, `/privacidad` → 307 `/privacidad/`, an unknown path →
    404); submit a real test lead; see it in `agendalila-leads`. Rollback: remove the
    Worker Custom Domain and re-add the domain to Pages. (`www` returns 404 today, so
    nothing moves for it.)

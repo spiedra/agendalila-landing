@@ -147,7 +147,7 @@ ledger; Task 1 cannot be completed without 1–3.
   every check targets `http://127.0.0.1:8799` and asserts this site's own content:
   (a) `GET /` returns 200 and contains the hero `h1` text;
   (b) `GET /no-such-page` returns 404 and is not the home page (asset fallthrough with
-  `not_found_handling`, not a function error); `GET /privacidad` → 308 `/privacidad/`;
+  `not_found_handling`, not a function error); `GET /privacidad` → 307 `/privacidad/`;
   (c) `POST /api/request-invite` with all six fields returns 200 `{"ok":true}`, and
   `wrangler d1 execute agendalila-leads-dev --local --env dev --command "SELECT count(*) FROM leads"` shows one more row;
   (d) missing fields return 422 with the function's own JSON body (`{"error":"Faltan campos","missing":[…]}`);
@@ -324,7 +324,7 @@ the next step without the owner's yes. Order is the spec's § 5.
    `agendalila.com` from the Pages project's Custom Domains; delete its DNS record;
    add it to `agendalila-landing-prod` (Settings → Domains & Routes → Add → Custom
    Domain). Verify: `curl -sI https://agendalila.com/` 200 from the Worker (response
-   headers no longer Pages'), `/privacidad` 308 → `/privacidad/`, `/no-such-page` 404;
+   headers no longer Pages'), `/privacidad` 307 → `/privacidad/`, `/no-such-page` 404;
    a real test lead lands in `agendalila-leads`. Rollback: remove the Custom Domain,
    re-add the domain to Pages.
 7. **Retire Pages:** Pages project → Settings → Build → Branch control: *Enable
