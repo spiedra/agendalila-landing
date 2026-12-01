@@ -22,6 +22,10 @@
   "main": ".worker/index.js",
   "compatibility_date": "2026-05-26",
   "workers_dev": false,
+  // Preview URLs (`<version>-<worker>.<subdomain>.workers.dev`) stay off on both
+  // Workers. Left unset, Cloudflare enables them whenever `workers_dev` is on,
+  // and Cloudflare Access guards only the `workers.dev` route, not them.
+  "preview_urls": false,
   "assets": {
     "directory": "./dist",
     "binding": "ASSETS",
@@ -42,6 +46,9 @@
       // `agendalila-landing-prod-dev`.
       "name": "agendalila-landing-dev",
       "workers_dev": true,
+      // Inherited from the top level, and stated here too: dev is the Worker
+      // whose Preview URLs would bypass Access.
+      "preview_urls": false,
       "d1_databases": [
         {
           "binding": "DB",
