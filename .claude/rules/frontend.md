@@ -21,9 +21,12 @@ personality, principles) is `.impeccable.md`.
   specific design value.
 - Mobile first: base styles for a ~375px screen, enhanced with `md:` and `lg:`. No
   horizontal scroll at any width.
-- Motion animates `transform` and `opacity` only, eases out, never bounces, and never
-  bypasses the global `prefers-reduced-motion` reset. The one exception is
-  `clip-path`, for the intro's wordmark reveal.
+- Motion, anything that moves, animates `transform` and `opacity` only, eases out,
+  never bounces, and never bypasses the global `prefers-reduced-motion` reset. The
+  one exception is `clip-path`, for the intro's wordmark reveal.
+- A colour _state_ change (a hover, the nav restyling to its ground, the current
+  story tab) may use a short CSS colour transition. It moves nothing, so it is not
+  motion.
 
 ## Accessibility (WCAG AA)
 
