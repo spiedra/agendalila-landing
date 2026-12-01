@@ -80,8 +80,11 @@ Chosen in conversation, in order:
   documents for a `functions/` folder. The compiled script never ships as a static asset.
 - **Per-Worker secrets and variables:** each Worker has its own `RESEND_API_KEY`
   (a separate Resend key per Worker, like Owlyon's). `LEAD_NOTIFY_TO` and
-  `LEAD_NOTIFY_FROM` keep their defaults in prod; dev sets `LEAD_NOTIFY_TO` only if
-  the owner wants dev notifications elsewhere (my call: same inbox by default).
+  `LEAD_NOTIFY_FROM` stay unset on both Workers, as on Pages today, so the code's
+  defaults apply: notifications go to `info@agendalila.com`, which a Cloudflare Email
+  Routing rule forwards to the owner's Gmail (user decision, 2026-12-01; the owner
+  confirms the rule in the dashboard). Dev's test leads reach the same inbox; only the
+  owner can open dev.
 - **Dev is private** (user decision, 2026-12-01): `agendalila-landing-dev`'s
   `workers.dev` URL sits behind Cloudflare Access (the Worker's dashboard setting
   for its `workers.dev` route), open only to the owner and whoever they add. No
