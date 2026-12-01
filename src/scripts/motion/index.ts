@@ -13,8 +13,8 @@
  * `SECTION_MODULES`, and runs only on pages where its element exists. A name
  * may mark several elements (`fill` marks every filling headline): an entry
  * that animates one element at a time runs once per match, through
- * `motionElements`. The reasoning behind the libraries is ADR 0001
- * (`docs/adr/0001-rebrand-and-scroll-motion.md`).
+ * `motionElements`. The reasoning behind the libraries is ADR 0002
+ * (`docs/adr/0002-rebrand-and-scroll-motion.md`).
  */
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
