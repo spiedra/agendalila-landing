@@ -43,9 +43,9 @@ const SNAP_DURATION = 0.6;
 /** Seconds a tab's scroll to its step takes. */
 const TAB_SCROLL_DURATION = 1.2;
 /** Seconds the outgoing feature takes to leave, and the incoming to arrive. */
-const LEAVE_DURATION = 0.5;
+const LEAVE_DURATION = 0.6;
 const ENTER_DURATION = 0.8;
-/** How far the text moves as it leaves and arrives, in px, scaled by direction. */
+/** How far the text moves as it leaves and arrives, in px, by direction. */
 const TEXT_LEAVE_Y = 30;
 const TEXT_ENTER_Y = 40;
 /** How far the screen moves as it leaves and arrives, in % of its height. */
@@ -130,7 +130,7 @@ function pinStory(
       autoAlpha: 0,
       y: -TEXT_LEAVE_Y * direction,
       duration: LEAVE_DURATION,
-      ease: "power2.out",
+      ease: "expo.out",
     });
     gsap.fromTo(
       texts[next],
@@ -141,6 +141,7 @@ function pinStory(
       autoAlpha: 0,
       yPercent: -SCREEN_LEAVE_Y_PERCENT * direction,
       duration: LEAVE_DURATION,
+      ease: "expo.out",
     });
     gsap.fromTo(
       phones[next],
@@ -159,7 +160,7 @@ function pinStory(
     snap: {
       snapTo: 1 / lastStep,
       duration: SNAP_DURATION,
-      ease: "power2.inOut",
+      ease: "expo.out",
     },
     onUpdate: (self) => {
       if (progress) gsap.set(progress, { scaleX: self.progress });
@@ -184,6 +185,7 @@ function pinStory(
   return () => {
     gsap.killTweensOf(everyPart);
     gsap.set(everyPart, { clearProps: "opacity,visibility,transform" });
+    if (progress) gsap.set(progress, { clearProps: "transform" });
     stage.classList.remove(PINNED_CLASS);
     tabs.forEach((tab, step) => {
       tab.removeEventListener("click", listeners[step]);
