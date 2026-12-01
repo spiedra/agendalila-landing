@@ -1,4 +1,4 @@
-# 0001. Rebrand to the 2026 brand book, with GSAP and Lenis for scroll motion
+# 0002. Rebrand to the 2026 brand book, with GSAP and Lenis for scroll motion
 
 Date: 2026-11-30 · Status: accepted
 

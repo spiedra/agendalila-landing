@@ -1,0 +1,8 @@
+{
+  "id": "66666666-7777-4888-9999-000000000000",
+  "number": 11,
+  "annotations": {
+    "workers/tag": "89abcdef0123456789abcdef0123456789abcdef",
+    "workers/triggered_by": "version_upload"
+  }
+}

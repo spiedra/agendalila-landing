@@ -24,9 +24,10 @@ order.
    `superpowers:subagent-driven-development` or `superpowers:executing-plans`.
 6. **Verify.** Run it. `npm run check`, `npm run format:check` and `npm run build`
    pass. A visual change is looked at, at phone (~375px) and desktop widths. A change
-   under `functions/` is exercised on the branch's preview deployment, since
-   `astro dev` does not run it. A passing build says the site compiles. It does not
-   say the page looks right or that the form saves a lead.
+   under `functions/` is exercised with `npm run dev:full` before the pull request,
+   since `astro dev` does not run it, and again on dev after it merges, before Deploy
+   prod runs. A passing build says the site compiles. It does not say the page looks
+   right or that the form saves a lead.
 7. **Open the pull request.** The contract is in `git.md`.
 
 ## The checkpoint

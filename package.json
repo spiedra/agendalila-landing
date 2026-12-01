@@ -6,6 +6,9 @@
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
+    "build:worker": "astro build && wrangler pages functions build --outdir=.worker",
+    "db:local": "wrangler d1 execute agendalila-leads-dev --local --env dev --file=./schema.sql",
+    "dev:full": "npm run build:worker && npm run db:local && wrangler dev --env dev --port 8798",
     "preview": "astro preview",
     "format": "prettier --write \"src/**/*.{astro,ts,css}\"",
     "format:check": "prettier --check \"src/**/*.{astro,ts,css}\"",
@@ -24,6 +27,6 @@
     "prettier": "^3.8.1",
     "prettier-plugin-astro": "^0.14.1",
     "typescript": "^5.9.3",
-    "wrangler": "^4.69.0"
+    "wrangler": "^4.170.0"
   }
 }

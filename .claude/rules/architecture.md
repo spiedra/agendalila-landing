@@ -6,6 +6,8 @@ paths:
   - "astro.config.mjs"
   - "package.json"
   - "schema.sql"
+  - "wrangler.jsonc"
+  - "scripts/**"
 ---
 
 # Architecture
@@ -32,13 +34,15 @@ motion module, which only enhances a page that is already complete.
 | `src/scripts/motion/`          | Page-wide scroll motion: smooth scroll, the intro, pinning, scrubbed reveals. Enhancement only; the page is complete without it.                                                    |
 | `src/assets/logos/`            | Logo SVGs the components inline.                                                                                                                                                    |
 | `src/styles/global.css`        | Design tokens and base styles.                                                                                                                                                      |
-| `functions/`                   | Cloudflare Pages Functions, the only server code. Plain JS without npm dependencies; `astro dev` does not run them.                                                                 |
+| `functions/`                   | The only server code, routed by file path and compiled into the Worker's script by `npm run build:worker`. Plain JS without npm dependencies; `astro dev` does not run it.          |
 | `public/`                      | Static assets, served as-is.                                                                                                                                                        |
+| `wrangler.jsonc`               | Both Workers' configuration (prod at the top level, dev under `env.dev`): account, static assets, bindings, compatibility date. No secrets.                                         |
+| `scripts/`                     | The deploy scripts the workflows call, with their bash tests under `scripts/tests/`.                                                                                                |
 
 - A section component imports its own data module. Data modules import no
   components.
-- Secrets and service configuration live in Cloudflare bindings and environment
-  variables, never in code. `README.md` § Operations lists them.
+- Secrets live in Worker secrets and GitHub Environments; service configuration in
+  `wrangler.jsonc` bindings. Never in code. `README.md` § Operations lists them.
 
 ## Contracts
 
@@ -54,4 +58,4 @@ platform and the existing stack come first.
 
 Approved: `gsap` (with ScrollTrigger) and `lenis`, for the scroll motion, bundled from
 npm and never loaded from a CDN. The reasoning is in
-[ADR 0001](../../docs/adr/0001-rebrand-and-scroll-motion.md).
+[ADR 0002](../../docs/adr/0002-rebrand-and-scroll-motion.md).

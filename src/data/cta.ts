@@ -2,8 +2,8 @@
 // live here; the field layout is bespoke in FinalCta.astro. The heading is data
 // in two parts: `titleLead`, then `titleAccent`, the word set in lime.
 // The form POSTs to /api/request-invite (functions/api/request-invite.js →
-// D1 `leads` + Resend). For it to actually save/notify, the Pages project
-// needs the `DB` D1 binding + `RESEND_API_KEY` secret (see schema.sql).
+// D1 `leads` + Resend). For it to actually save/notify, each Worker needs
+// the `DB` D1 binding (wrangler.jsonc) + `RESEND_API_KEY` secret.
 
 export const cta = {
   eyebrow: "Acceso por invitación",
