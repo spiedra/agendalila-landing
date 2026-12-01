@@ -15,6 +15,11 @@ pizzatoits.it and intrepidautomation.com. They share smooth weighted scrolling,
 pinned sections driven by scroll, words that fill as they are read, and a logo
 intro. `architecture.md` requires the user's approval for any npm dependency.
 
+The full design is the spec,
+[`2026-11-30-rebrand-design.md`](../superpowers/specs/2026-11-30-rebrand-design.md).
+The brand book also names Coolvetica and Photoshoot as display faces. Their
+licences for the web are unverified, so the site sets everything in Outfit.
+
 ## Decision
 
 Build the motion with GSAP and its ScrollTrigger plugin, and Lenis for smooth
@@ -35,7 +40,9 @@ standard licence; Lenis is MIT. The motion lives in one module,
 
 ## Consequences
 
-- About 45 KB gzipped of script and two new dependencies to keep up to date.
+- About 146 KB of script, 54 KB gzipped, and two new dependencies to keep up to
+  date. Measured on 2026-12-01 as the one bundle `npm run build` writes to
+  `dist/_astro/`, compressed with `gzip -9`: 146,405 bytes raw, 54,256 gzipped.
 - Every effect, pinning included, works in every browser, Safari first, where most
   owners open the site on an iPhone.
 - The static fallback is a guarantee, not a nicety: without JavaScript, with
