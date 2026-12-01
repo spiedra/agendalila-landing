@@ -88,8 +88,9 @@ With the account set (§ Deployment):
 
 ```bash
 export CLOUDFLARE_ACCOUNT_ID=3e7335746b2004d01df40c57db7916c2
-# Read the leads (prod; agendalila-leads-dev for dev)
+# Read the leads (prod, then dev)
 npx wrangler d1 execute agendalila-leads --remote --command "SELECT * FROM leads ORDER BY created_at DESC"
+npx wrangler d1 execute agendalila-leads-dev --remote --env dev --command "SELECT * FROM leads ORDER BY created_at DESC"
 # Apply the schema to a remote database
 npx wrangler d1 execute agendalila-leads --remote --file=./schema.sql
 # Stream a Worker's logs (prod; add --env dev for dev)
