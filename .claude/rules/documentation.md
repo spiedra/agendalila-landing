@@ -50,7 +50,7 @@ why**. No tool checks any of this, so this rule is the check.
 
 The header of `src/components/Features.astro`: what one feature's article renders,
 how the stacked and pinned layouts lay it out, and how `story--pinned` switches
-between them, only when the motion module runs and only from 600px.
+between them, only when the motion module runs and the screen has room to pin.
 
 ## Documents
 

@@ -1,16 +1,18 @@
 /**
- * The product story's motion. From 600px wide, the story's block pins to the
+ * The product story's motion. On a screen at least 600px wide and 600px tall,
+ * the story's block pins to the
  * screen and scrolling steps through the features one at a time: the text and
  * the phone screen change together, each step snaps into place, a bar along
  * the bottom shows how far the story has gone, and the tabs jump to a step.
- * Below 600px nothing pins: each feature's phone fades and rises in as it
- * scrolls into view.
+ * On a narrower or shorter screen nothing pins: each feature's phone fades and
+ * rises in as it scrolls into view.
  *
  * Without this module the story is its stacked layout (`Features.astro`), every
  * feature in sequence. This module alone switches the block to its pinned
- * layout, by adding `story--pinned`, and only while the screen is wide enough.
- * Below 600px a pinned frame would leave each feature's copy one screen to
- * share with its phone, which is too little for every word of it.
+ * layout, by adding `story--pinned`, and only while the screen is big enough.
+ * On a smaller screen (a phone, upright or on its side) a pinned frame would
+ * leave each feature's copy too little of one screen to share with its phone
+ * and the tabs, and would clip it.
  */
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -18,9 +20,10 @@ import type Lenis from "lenis";
 
 /** The class that lays the story out as one pinned frame (`Features.astro`). */
 const PINNED_CLASS = "story--pinned";
-/** Where pinning starts, and where the stacked layout ends. */
-const PINNED_QUERY = "(min-width: 600px)";
-const STACKED_QUERY = "(max-width: 599.98px)";
+/** Screens with room for the pinned frame: tabs, every word of a feature, and its phone. */
+const PINNED_QUERY = "(min-width: 600px) and (min-height: 600px)";
+/** Every other screen keeps the stacked layout. */
+const STACKED_QUERY = "not all and (min-width: 600px) and (min-height: 600px)";
 /** Scroll per feature while pinned, in % of the viewport's height. */
 const STEP_LENGTH_PERCENT = 90;
 /** Seconds the snap to the nearest step takes, once scrolling stops. */
@@ -49,9 +52,9 @@ interface StoryParts {
 }
 
 /**
- * Pin the story and step it through its features from 600px; below that, let
- * each phone rise in as it enters. Crossing 600px either way switches between
- * the two: `gsap.matchMedia` reverts the GSAP side, and the pinned branch's
+ * Pin the story and step it through its features on a screen with room for
+ * it (`PINNED_QUERY`); otherwise let each phone rise in as it enters. A resize
+ * across that line either way switches between the two: `gsap.matchMedia` reverts the GSAP side, and the pinned branch's
  * cleanup removes what GSAP did not make, the class and the tab listeners.
  *
  * @param stage - the element marked `data-motion="story"`, holding the tabs,

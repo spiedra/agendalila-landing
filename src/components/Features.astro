@@ -6,12 +6,12 @@
  * `<code>`), every bullet (a `soon` one keeps its "Próximamente" pill) and its
  * own phone screen, a mock from `feature-mocks/` inside `PhoneFrame`.
  *
- * Stacked layout, the whole section without scroll motion, and on phones with
- * it: the articles follow one another, text above phone below 600px, text and
- * phone side by side from 600px. Nothing is hidden, and the tab row and the
- * progress bar, which only work with motion, are not shown.
+ * Stacked layout, the whole section without scroll motion, and on small
+ * screens with it: the articles follow one another, text above phone below
+ * 600px wide, text and phone side by side from 600px. Nothing is hidden, and
+ * the tab row and the progress bar, which only work with motion, are not shown.
  *
- * Pinned layout: from 600px wide, the motion
+ * Pinned layout: on a screen at least 600px wide and 600px tall, the motion
  * module (`src/scripts/motion/story.ts`) marks the story's block
  * (`data-motion="story"`) `story--pinned`, and only then do the styles below
  * lay the same markup over itself in one screen-high frame: the tab row (each
