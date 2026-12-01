@@ -20,6 +20,7 @@ import { startSmoothScroll } from "./smooth-scroll";
 import { navTheme } from "./nav-theme";
 import { playIntro } from "./intro";
 import { heroMotion } from "./hero";
+import { marqueeMotion } from "./marquee";
 
 /** The `data-motion` names a section can carry, one per motion module. */
 export type MotionName =
@@ -43,6 +44,7 @@ type SectionModule = (lenis: Lenis, intro: Promise<void>) => void;
 /** Each section's motion module, in page order, keyed by its `data-motion`. */
 const SECTION_MODULES: ReadonlyArray<readonly [MotionName, SectionModule]> = [
   ["hero", (_lenis, intro) => heroMotion(intro)],
+  ["marquee", (lenis) => marqueeMotion(lenis)],
 ];
 
 /**
