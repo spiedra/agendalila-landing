@@ -1,0 +1,2 @@
+{"type":"wrangler-session","version":1,"wrangler_version":"4.170.0","command_line_args":["deploy"],"log_file_path":"/tmp/wrangler.log"}
+{"type":"deploy","version":1,"worker_name":"agendalila-landing-dev","worker_tag":"0f1e2d3c4b5a69788796a5b4c3d2e1f0","version_id":"aaaaaaaa-bbbb-4ccc-8ddd-eeeeeeeeeeee","targets":[],"wrangler_environment":"dev","worker_name_overridden":false}
