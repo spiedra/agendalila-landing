@@ -228,6 +228,17 @@
     outline: none;
   }
 
+  /* The logo intro's cover (BaseLayout.astro, intro.ts): plain navy over the
+     whole viewport, above the nav, from before first paint until the intro's
+     overlay replaces it or the head script's failsafe removes the class. */
+  html.intro-pending body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 60;
+    background: var(--color-navy);
+  }
+
   /* Lenis smooth-scroll rules, copied from lenis/dist/lenis.css */
   html.lenis,
   html.lenis body {

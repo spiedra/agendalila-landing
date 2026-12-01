@@ -3,9 +3,9 @@
  * are started, and the one place each section's motion module is switched on.
  *
  * Motion only enhances a page that is already complete. Under
- * `prefers-reduced-motion: reduce` no motion starts and every section stays in
- * its static, readable layout; only the nav still follows the ground beneath
- * it, a colour change. If this bundle never loads, the nav keeps its dark look.
+ * `prefers-reduced-motion: reduce` no motion starts, the logo intro included,
+ * and every section stays in its static, readable layout; only the nav still
+ * follows the ground beneath it, a colour change. If this bundle never loads, the nav keeps its dark look.
  *
  * A section opts into motion with a `data-motion="<name>"` attribute on the
  * element its module animates. A module joins by one import and one entry in
@@ -18,6 +18,7 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import type Lenis from "lenis";
 import { startSmoothScroll } from "./smooth-scroll";
 import { navTheme } from "./nav-theme";
+import { playIntro } from "./intro";
 
 /** The `data-motion` names a section can carry, one per motion module. */
 export type MotionName =
@@ -31,9 +32,12 @@ export type MotionName =
 
 /**
  * A section's motion module. It receives the page's Lenis instance, for the
- * modules that follow scroll velocity or pause scrolling.
+ * modules that follow scroll velocity or pause scrolling, and the intro's
+ * promise (`playIntro`): an entry animation that plays on load awaits it, so it
+ * starts as the intro uncovers the page rather than behind it. The promise is
+ * already resolved on any visit without an intro.
  */
-type SectionModule = (lenis: Lenis) => void;
+type SectionModule = (lenis: Lenis, intro: Promise<void>) => void;
 
 /** Each section's motion module, in page order, keyed by its `data-motion`. */
 const SECTION_MODULES: ReadonlyArray<readonly [MotionName, SectionModule]> = [];
@@ -50,9 +54,12 @@ export function initMotion(): void {
 
   gsap.registerPlugin(ScrollTrigger);
   const lenis = startSmoothScroll();
+  // Started before the sections, so its overlay replaces the head script's
+  // cover before any section sets up its own start state.
+  const intro = playIntro(lenis);
 
   for (const [name, start] of SECTION_MODULES) {
-    if (hasMotion(name)) start(lenis);
+    if (hasMotion(name)) start(lenis, intro);
   }
 }
 
