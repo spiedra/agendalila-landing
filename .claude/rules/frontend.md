@@ -46,8 +46,8 @@ personality, principles) is `.impeccable.md`.
 - The logotype is the SVG (`Logo.astro`), never re-typeset in a font. The isotipo
   appears only in the intro and the icons.
 - Dark grounds (navy, ink) and the violet glow are allowed on dark sections. The
-  glow is a blurred radial gradient behind content, never behind text on a light
-  ground and never on text itself.
+  glow is a blurred radial gradient behind content, on dark grounds only, and never
+  on text itself.
 - The site reads as well for a barbershop as for a salon: violet and lime are a
   brand, not a gender.
 - No Liquid Glass (the admin app's look) and no butterfly motif (the salon brand's).
