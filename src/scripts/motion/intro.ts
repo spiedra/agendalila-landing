@@ -20,6 +20,7 @@
  * drop a navy screen over a painted hero.
  */
 import { gsap } from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 import type Lenis from "lenis";
 
 /** The class the `<head>` script sets on `<html>` while the intro is due. */
@@ -63,6 +64,10 @@ export function playIntro(lenis: Lenis): Promise<void> {
       onComplete: () => {
         element.remove();
         lenis.start();
+        // The pins were measured while the stopped scroll clipped the root,
+        // so the viewport may have changed width since (a classic scrollbar
+        // returning); measured stale, a pin spacer overflows sideways.
+        ScrollTrigger.refresh();
         // Already settled by the cue below; this guarantees it settles.
         resolve();
       },
