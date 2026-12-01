@@ -1,0 +1,60 @@
+name: CI
+
+# Runs on every pull request to master. The job `ci` is the required status
+# check of the master ruleset: nothing merges unless the type check, the
+# format check, the Worker build, a dry-run deploy of both Workers (prod and
+# dev), shellcheck of the deploy scripts and their tests pass. Renaming the
+# job blocks every pull request until the ruleset is changed with it. It reads
+# no secret: a dry run needs no Cloudflare token, and a pull_request workflow
+# must never be handed one.
+on:
+  pull_request:
+    branches: [master]
+    types: [opened, synchronize, reopened, ready_for_review]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  ci:
+    name: ci
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1  # v7.1.0
+        with:
+          node-version-file: .node-version
+          cache: npm
+
+      - run: npm ci
+
+      - name: Type check
+        run: npm run check
+
+      - name: Format check
+        run: npm run format:check
+
+      - name: Build the Worker
+        run: npm run build:worker
+
+      - name: Dry-run deploy of prod
+        run: npx wrangler deploy --dry-run --env ""
+
+      - name: Dry-run deploy of dev
+        run: npx wrangler deploy --dry-run --env dev
+
+      - name: Shellcheck the deploy scripts
+        run: shellcheck scripts/*.sh scripts/tests/*.sh
+
+      - name: Deploy-script tests
+        run: |
+          bash scripts/tests/deploy-version.test.sh
+          bash scripts/tests/promote-version.test.sh
