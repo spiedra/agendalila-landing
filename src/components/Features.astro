@@ -87,7 +87,7 @@ const splitRuns = (text: string) =>
                   {splitRuns(feature.description).map((run) =>
                     run.isCode ? (
                       <code
-                        class="rounded-md bg-white px-1.5 py-0.5 font-sans font-medium text-navy"
+                        class="rounded-tile bg-white px-1.5 py-0.5 font-sans font-medium text-navy"
                         set:text={run.text}
                       />
                     ) : (

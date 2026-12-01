@@ -68,7 +68,7 @@ const SLOTS: readonly Slot[] = [
 >
   <i
     aria-hidden="true"
-    class="grid size-7 flex-none place-items-center rounded-[9px] bg-lime font-extrabold text-navy not-italic"
+    class="grid size-7 flex-none place-items-center rounded-icon bg-lime font-extrabold text-navy not-italic"
     >+</i
   >
   <span><b>Nueva reserva</b><br />Camila · Pestañas · 15:30</span>
@@ -88,7 +88,7 @@ const SLOTS: readonly Slot[] = [
       DAYS.map((day) => (
         <span
           class:list={[
-            "rounded-[12px] py-1.5",
+            "rounded-chip py-1.5",
             day.today ? "bg-violet text-white" : "bg-mist",
           ]}
         >
@@ -107,7 +107,7 @@ const SLOTS: readonly Slot[] = [
         </time>
         <div
           class:list={[
-            "rounded-[14px] px-3 py-2",
+            "rounded-tile px-3 py-2",
             slot.free
               ? "border-[1.5px] border-dashed border-lilac text-navy/60"
               : ["border-l-4 bg-mist", slot.edge],

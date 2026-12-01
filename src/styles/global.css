@@ -38,17 +38,32 @@
   /* Fonts */
   --font-sans: "Outfit", system-ui, -apple-system, "Segoe UI", sans-serif;
 
-  /* Motion: the house easing (GSAP's expo.out) */
+  /* Motion: the house easing (GSAP's expo.out), and the length of a CSS
+     transition that moves something, such as the FAQ marker's turn. */
   --ease-brand: cubic-bezier(0.19, 1, 0.22, 1);
+  --transition-duration-brand: 600ms;
+
+  /* Radii, by what they round */
+  --radius-phone: 44px; /* the phone mock's body */
+  --radius-screen: 35px; /* its screen, inside the body's bezel */
+  --radius-notch: 20px; /* its notch */
+  --radius-portrait: 36px; /* the founder's photo frame */
+  --radius-card: 32px; /* the pain cards and the form's panel */
+  --radius-drawer: 28px; /* the nav's phone drawer */
+  --radius-tile: 14px; /* form fields, mock rows and slots, inline code */
+  --radius-chip: 12px; /* small mock chips: a day, a banner */
+  --radius-icon: 9px; /* the notification toast's icon tile */
 
   /* The scalloped badge's slow turn (ScallopBadge.astro). The reduced-motion
      reset below stops it. */
   --animate-spin-slow: spin 18s linear infinite;
 
   /* Shadows on dark grounds: the phone mock lifting off navy, and the
-     notification toast inside its screen. */
+     notification toast inside its screen. The outline draws the ghost call
+     to action's ring inside its box, in the text's colour. */
   --shadow-phone: 0 40px 80px -30px --alpha(var(--color-ink) / 70%);
   --shadow-toast: 0 12px 24px -10px --alpha(var(--color-ink) / 40%);
+  --shadow-outline: inset 0 0 0 1.5px currentColor;
 }
 
 /* ── Variables outside Tailwind's theme namespaces ── */

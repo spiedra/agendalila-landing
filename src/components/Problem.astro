@@ -47,7 +47,7 @@ const cardNumber = (i: number): string => String(i + 1).padStart(2, "0");
       cards.map((card, i) => (
         <article
           class:list={[
-            "flex min-h-[300px] flex-col justify-between gap-10 rounded-[32px] p-[clamp(24px,3vw,40px)] group-data-stacked:absolute group-data-stacked:w-[min(560px,86vw)]",
+            "flex min-h-[300px] flex-col justify-between gap-10 rounded-card p-[clamp(24px,3vw,40px)] group-data-stacked:absolute group-data-stacked:w-[min(560px,86vw)]",
             CARD_COLOURS[i]?.card,
           ]}
         >
