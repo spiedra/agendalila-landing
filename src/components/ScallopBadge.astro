@@ -1,0 +1,69 @@
+---
+/**
+ * The brand book's scalloped badge: a circle with a wavy edge, turning slowly,
+ * with a short claim set on it in navy. A shape, never a container for body
+ * copy; it sits beside content, never under text.
+ *
+ * The wavy outline is computed here at build time, so the page ships a plain
+ * path and needs no script to draw it. The badge has no size of its own: give
+ * it a width, a height and a position through `class`; the outline fills it.
+ * The claim is real text; the outline is hidden from assistive tech. Any
+ * other attribute (a `data-*` hook for motion) is passed to the root element.
+ */
+import type { HTMLAttributes } from "astro/types";
+
+interface Props extends HTMLAttributes<"div"> {
+  /** The claim on the badge. Comes from `src/data/`, and states something the
+   * copy already claims (`content.md` § Truth). */
+  text: string;
+  /** The fill: `lime` on dark grounds, `lilac` where lime would clash. */
+  tone: "lime" | "lilac";
+  class?: string;
+}
+
+const { text, tone, class: className, ...attributes } = Astro.props;
+
+/** The outline's geometry, in units of its 200 × 200 viewBox. */
+const VIEWBOX = 200;
+const WAVES = 14;
+const RADIUS = 92;
+const AMPLITUDE = 7;
+/** Angle between the outline's points, in degrees. */
+const STEP_DEGREES = 2;
+
+const outline = scallopPath();
+
+/** Trace a circle whose radius rises and falls `WAVES` times around it. */
+function scallopPath(): string {
+  const centre = VIEWBOX / 2;
+  const points: string[] = [];
+  for (let degrees = 0; degrees <= 360; degrees += STEP_DEGREES) {
+    const angle = (degrees * Math.PI) / 180;
+    const radius = RADIUS + AMPLITUDE * Math.cos(WAVES * angle);
+    const x = (centre + radius * Math.cos(angle)).toFixed(1);
+    const y = (centre + radius * Math.sin(angle)).toFixed(1);
+    points.push(`${degrees === 0 ? "M" : "L"}${x} ${y}`);
+  }
+  return `${points.join("")}Z`;
+}
+---
+
+<div
+  class:list={[
+    "absolute grid place-items-center text-center leading-[1.05] font-bold text-navy",
+    className,
+  ]}
+  {...attributes}
+>
+  <svg
+    viewBox={`0 0 ${VIEWBOX} ${VIEWBOX}`}
+    aria-hidden="true"
+    class:list={[
+      "absolute inset-0 size-full animate-spin-slow",
+      tone === "lime" ? "fill-lime" : "fill-lilac",
+    ]}
+  >
+    <path d={outline}></path>
+  </svg>
+  <span class="relative p-[18px]">{text}</span>
+</div>

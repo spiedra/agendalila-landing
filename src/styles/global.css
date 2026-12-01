@@ -93,6 +93,15 @@
   --ease-soft: cubic-bezier(0.4, 0, 0.2, 1);
   --ease-brand: cubic-bezier(0.19, 1, 0.22, 1);
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+
+  /* The scalloped badge's slow turn (ScallopBadge.astro). The reduced-motion
+     reset below stops it. */
+  --animate-spin-slow: spin 18s linear infinite;
+
+  /* Shadows on dark grounds: the phone mock lifting off navy, and the
+     notification toast inside its screen. */
+  --shadow-phone: 0 40px 80px -30px --alpha(var(--color-ink) / 70%);
+  --shadow-toast: 0 12px 24px -10px --alpha(var(--color-ink) / 40%);
 }
 
 /* ── Semantic aliases + scales the design CSS references ── */

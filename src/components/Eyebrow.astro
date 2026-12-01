@@ -1,24 +1,30 @@
 ---
-// Small uppercase kicker above a heading. One source of truth for the eyebrow
-// treatment so every section matches the design token exactly:
-//   --text-eyebrow: 700 10px/1.2 + letter-spacing 3px + uppercase + brand color.
-// Brand color (lilac-700) is the interactive/strong tone — AA-safe, not the
-// decorative lilac-500.
+/**
+ * The small label above a heading: a coloured dot, then the label in 14px
+ * medium weight, in the colour of the text around it. One component, so every
+ * section's label matches.
+ *
+ * The dot is decoration, so it may be lime even where lime text would fail
+ * contrast; the label itself never takes the accent colour.
+ */
 interface Props {
   class?: string;
-  // "brand" (default) on light backgrounds; "light" for dark/gradient sections.
+  /** The ground it sits on: `brand` (default) for light grounds, with a
+   * violet dot; `light` for dark grounds, with a lime dot. */
   tone?: "brand" | "light";
 }
+
 const { class: className, tone = "brand" } = Astro.props;
-const color = tone === "light" ? "text-lilac-300" : "text-lilac-700";
+const dot = tone === "light" ? "bg-lime" : "bg-violet";
 ---
 
 <span
   class:list={[
-    "inline-block text-[10px] font-bold uppercase tracking-[0.3em]",
-    color,
+    "inline-flex items-center gap-2 text-sm font-medium tracking-[0.01em]",
     className,
   ]}
 >
+  <span aria-hidden="true" class:list={["size-2 shrink-0 rounded-full", dot]}
+  ></span>
   <slot />
 </span>

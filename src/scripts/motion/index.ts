@@ -19,6 +19,7 @@ import type Lenis from "lenis";
 import { startSmoothScroll } from "./smooth-scroll";
 import { navTheme } from "./nav-theme";
 import { playIntro } from "./intro";
+import { heroMotion } from "./hero";
 
 /** The `data-motion` names a section can carry, one per motion module. */
 export type MotionName =
@@ -40,7 +41,9 @@ export type MotionName =
 type SectionModule = (lenis: Lenis, intro: Promise<void>) => void;
 
 /** Each section's motion module, in page order, keyed by its `data-motion`. */
-const SECTION_MODULES: ReadonlyArray<readonly [MotionName, SectionModule]> = [];
+const SECTION_MODULES: ReadonlyArray<readonly [MotionName, SectionModule]> = [
+  ["hero", (_lenis, intro) => heroMotion(intro)],
+];
 
 /**
  * Start the page's motion, once, from the document shell. Under reduced motion
