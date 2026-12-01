@@ -11,6 +11,7 @@ export const founder = {
     "Probé las plataformas que existen. Unas estaban en inglés y en dólares; otras eran tan generales que no entendían cómo trabaja un salón como el mío. Así que empecé a construir lo que yo misma necesitaba.",
     "Hoy AgendaLila corre Amorelila todos los días. Si te resuena cómo lo planteo es porque está hecho desde adentro del problema — no desde una oficina mirándolo de afuera.",
   ],
+  badge: "Hecho desde un estudio real",
   name: "Estefanía Sánchez",
   role: "Fundadora · Amorelila & AgendaLila",
   photo: "/photos/estefania-profile.jpg",
