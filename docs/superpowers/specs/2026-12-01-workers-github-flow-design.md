@@ -86,7 +86,13 @@ Chosen in conversation, in order:
   `workers.dev` URL sits behind Cloudflare Access (the Worker's dashboard setting
   for its `workers.dev` route), open only to the owner and whoever they add. No
   bots, no indexing, and no code or header that differs between dev and prod.
-- **Prod matches today's site exactly:** before the cutover the owner reads from
+- **Unknown URLs return a real 404** (user decision, 2026-12-01). Pages falls back to
+  `index.html` with a 200 for any unknown path today (checked with `curl`); the
+  Workers get `assets.not_found_handling: "404-page"`, so unknown paths return a 404
+  with the site's own `404.html`. The branded 404 page itself is built on
+  `feat/rebrand`, in the new identity; until it lands, a 404 is Cloudflare's plain one.
+  This is the one deliberate difference from today's site.
+- **Prod matches today's site otherwise:** before the cutover the owner reads from
   the Pages project's Production settings its variables (`LEAD_NOTIFY_TO`,
   `LEAD_NOTIFY_FROM`), compatibility date and flags, how `www` is handled, and any
   Cache Rule on the zone; `wrangler.jsonc` and the README reproduce them. The
@@ -158,10 +164,16 @@ Ported from Owlyon's, adapted to this build:
    dashboard, confirms it serves the same site and the form saves to
    `agendalila-leads` (the test row is deleted afterwards), and turns the URL off
    again.
-6. **Cutover:** owner removes `agendalila.com` (and `www`, if attached) from the
-   Pages project's Custom Domains and adds it to `agendalila-landing-prod` as a
-   Custom Domain. Check agendalila.com serves the Worker; submit a real test lead;
-   see it in `agendalila-leads`.
+6. **Cutover:** optionally first, a temporary Worker Route `agendalila.com/*` tests
+   the prod Worker with production traffic (Cloudflare's migration guide). Then, in
+   this order: remove `agendalila.com` from the Pages project's Custom Domains,
+   **delete its DNS record** (the dashboard cannot add a Worker Custom Domain on a
+   hostname that still has a CNAME), add it to `agendalila-landing-prod` as a Custom
+   Domain. The gap between the last two is the only downtime. Check agendalila.com
+   serves the Worker (`/`, `/privacidad` → 308 `/privacidad/`, an unknown path →
+   404); submit a real test lead; see it in `agendalila-leads`. Rollback: remove the
+   Worker Custom Domain and re-add the domain to Pages. (`www` returns 404 today, so
+   nothing moves for it.)
 7. Pause the Pages project's automatic deployments (production and previews
    "None"). Keep the project for 30 days as a rollback (re-attach the domain), then
    delete it.
