@@ -9,8 +9,10 @@
  *
  * A section opts into motion with a `data-motion="<name>"` attribute on the
  * element its module animates. A module joins by one import and one entry in
- * `SECTION_MODULES`, and runs only on pages where its element exists. The
- * reasoning behind the libraries is ADR 0001
+ * `SECTION_MODULES`, and runs only on pages where its element exists. A name
+ * may mark several elements (`fill` marks every filling headline): an entry
+ * that animates one element at a time runs once per match, through
+ * `motionElements`. The reasoning behind the libraries is ADR 0001
  * (`docs/adr/0001-rebrand-and-scroll-motion.md`).
  */
 import { gsap } from "gsap";
@@ -21,6 +23,8 @@ import { navTheme } from "./nav-theme";
 import { playIntro } from "./intro";
 import { heroMotion } from "./hero";
 import { marqueeMotion } from "./marquee";
+import { fillText } from "./fill-text";
+import { stackPains } from "./pains";
 
 /** The `data-motion` names a section can carry, one per motion module. */
 export type MotionName =
@@ -45,6 +49,8 @@ type SectionModule = (lenis: Lenis, intro: Promise<void>) => void;
 const SECTION_MODULES: ReadonlyArray<readonly [MotionName, SectionModule]> = [
   ["hero", (_lenis, intro) => heroMotion(intro)],
   ["marquee", (lenis) => marqueeMotion(lenis)],
+  ["fill", () => motionElements("fill").forEach((el) => fillText(el))],
+  ["pains", () => motionElements("pains").forEach((el) => stackPains(el))],
 ];
 
 /**
@@ -74,4 +80,9 @@ function prefersReducedMotion(): boolean {
 
 function hasMotion(name: MotionName): boolean {
   return document.querySelector(`[data-motion="${name}"]`) !== null;
+}
+
+/** Every element marked with this motion name, in document order. */
+function motionElements(name: MotionName): HTMLElement[] {
+  return [...document.querySelectorAll<HTMLElement>(`[data-motion="${name}"]`)];
 }
