@@ -5,8 +5,9 @@ name: Deploy dev
 # a manual run on master. A run on any other ref is refused by the ref guard
 # before any other step, and the `dev` Environment releases
 # CLOUDFLARE_API_TOKEN only to master. The version is tagged with the commit
-# SHA, which is how Deploy prod knows which commit dev runs. Two quick merges
-# queue rather than cancel: a deploy is never aborted mid-flight.
+# SHA, which is how Deploy prod knows which commit dev runs. A deploy is never
+# aborted mid-flight: a merge during a deploy waits for it, and a later merge
+# replaces the run still waiting, so dev always ends on the latest commit.
 on:
   push:
     branches: [master]

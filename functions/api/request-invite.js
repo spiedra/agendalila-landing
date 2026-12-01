@@ -1,4 +1,4 @@
-// Pages-Functions route — POST /api/request-invite
+// File-routed function, compiled into the Worker — POST /api/request-invite
 //
 // Saves an invite request (lead) to D1 and notifies the team via Resend.
 // This runs in the Worker, compiled into its script by `npm run build:worker`,

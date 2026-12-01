@@ -3,16 +3,16 @@
 // folder (`npm run build:worker` → `.worker/index.js`) for POST
 // /api/request-invite.
 //
-//   - Top level = prod: Worker `agendalila-landing-prod`, no workers.dev URL;
-//     the Custom Domain agendalila.com is attached in the dashboard, never by a
-//     deploy. D1 `DB` → `agendalila-leads`.
-//   - `env.dev` = dev: Worker `agendalila-landing-dev`, on its workers.dev URL
-//     (kept private by Cloudflare Access, set in the dashboard). D1 `DB` →
-//     `agendalila-leads-dev`.
+//   - Top level = prod: Worker `agendalila-landing-prod`, no workers.dev URL.
+//     Its Custom Domain, agendalila.com, must be attached in the dashboard; no
+//     deploy attaches it. D1 `DB` → `agendalila-leads`.
+//   - `env.dev` = dev: Worker `agendalila-landing-dev`, on its workers.dev URL,
+//     which must be kept private by a Cloudflare Access policy set in the
+//     dashboard; no deploy sets it. D1 `DB` → `agendalila-leads-dev`.
 //
 // Secrets are not here: each Worker holds its own `RESEND_API_KEY` as a Worker
-// secret. Keys that Wrangler does not inherit into an environment
-// (`d1_databases`, `vars`) are repeated in `env.dev`.
+// secret. Keys that Wrangler does not inherit into an environment must be
+// repeated in `env.dev`: `d1_databases`, and `vars` once any is added.
 {
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "agendalila-landing-prod",
