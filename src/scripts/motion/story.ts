@@ -1,18 +1,17 @@
 /**
- * The product story's motion. On a screen at least 600px wide and 600px tall,
- * the story's block pins to the
- * screen and scrolling steps through the features one at a time: the text and
- * the phone screen change together, each step snaps into place, a bar along
- * the bottom shows how far the story has gone, and the tabs jump to a step.
- * On a narrower or shorter screen nothing pins: each feature's phone fades and
- * rises in as it scrolls into view.
+ * The product story's motion. On a screen with room for it (`PIN_ROOM`), the
+ * story's block pins to the screen and scrolling steps through the features
+ * one at a time: the text and the phone screen change together, each step
+ * snaps into place, a bar along the bottom shows how far the story has gone,
+ * and the tabs jump to a step. On any other screen nothing pins: each
+ * feature's phone fades and rises in as it scrolls into view.
  *
  * Without this module the story is its stacked layout (`Features.astro`), every
  * feature in sequence. This module alone switches the block to its pinned
- * layout, by adding `story--pinned`, and only while the screen is big enough.
- * On a smaller screen (a phone, upright or on its side) a pinned frame would
- * leave each feature's copy too little of one screen to share with its phone
- * and the tabs, and would clip it.
+ * layout, by adding `story--pinned`, and only while the screen has room. On a
+ * smaller screen (a phone, upright or on its side, or a short window) the
+ * pinned frame would be shorter than the tabs and a feature's text, and would
+ * clip them; the stacked layout shows every word.
  */
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -20,10 +19,23 @@ import type Lenis from "lenis";
 
 /** The class that lays the story out as one pinned frame (`Features.astro`). */
 const PINNED_CLASS = "story--pinned";
-/** Screens with room for the pinned frame: tabs, every word of a feature, and its phone. */
-const PINNED_QUERY = "(min-width: 600px) and (min-height: 600px)";
-/** Every other screen keeps the stacked layout. */
-const STACKED_QUERY = "not all and (min-width: 600px) and (min-height: 600px)";
+/**
+ * The screens the pinned frame fits, in CSS px: from each width up, the
+ * smallest viewport height that holds the nav's 72px, the tab row, the tallest
+ * feature's text and 24px below it. The narrower the column, the taller the
+ * text wraps, so the height steps down as the width grows. Measured against
+ * the copy in `src/data/features.ts`, with about 30px to spare at each step:
+ * longer copy needs these raised.
+ */
+const PIN_ROOM = [
+  { minWidth: 600, minHeight: 700 },
+  { minWidth: 768, minHeight: 620 },
+  { minWidth: 1000, minHeight: 580 },
+];
+const PINNED_QUERY = PIN_ROOM.map(
+  ({ minWidth, minHeight }) =>
+    `(min-width: ${minWidth}px) and (min-height: ${minHeight}px)`,
+).join(", ");
 /** Scroll per feature while pinned, in % of the viewport's height. */
 const STEP_LENGTH_PERCENT = 90;
 /** Seconds the snap to the nearest step takes, once scrolling stops. */
@@ -53,9 +65,10 @@ interface StoryParts {
 
 /**
  * Pin the story and step it through its features on a screen with room for
- * it (`PINNED_QUERY`); otherwise let each phone rise in as it enters. A resize
- * across that line either way switches between the two: `gsap.matchMedia` reverts the GSAP side, and the pinned branch's
- * cleanup removes what GSAP did not make, the class and the tab listeners.
+ * it (`PIN_ROOM`); otherwise let each phone rise in as it enters. A resize
+ * across that line either way switches between the two: `gsap.matchMedia`
+ * reverts the GSAP side, and the pinned branch's cleanup removes what GSAP did
+ * not make, the class and the tab listeners.
  *
  * @param stage - the element marked `data-motion="story"`, holding the tabs,
  *   one `[data-story-text]` and one `[data-story-phone]` per feature, and the
@@ -71,9 +84,17 @@ export function productStory(stage: HTMLElement, lenis: Lenis): void {
   };
   if (parts.texts.length < 2) return;
 
-  const media = gsap.matchMedia();
-  media.add(PINNED_QUERY, () => pinStory(stage, parts, lenis));
-  media.add(STACKED_QUERY, () => riseInPhones(parts.phones));
+  // One entry with an always-true condition runs on every screen, and is
+  // reverted and run again whenever `pinned` flips: the stacked branch is the
+  // exact complement of the pinned one, which a second media query written
+  // out by hand could drift from.
+  gsap
+    .matchMedia()
+    .add({ pinned: PINNED_QUERY, always: "all" }, (context) =>
+      context.conditions?.pinned
+        ? pinStory(stage, parts, lenis)
+        : riseInPhones(parts.phones),
+    );
 }
 
 /**
