@@ -145,6 +145,14 @@
     background: var(--color-navy);
   }
 
+  /* The wrapper ScrollTrigger puts around a pinned section. It is sized in
+     whole pixels, rounded up, so where the page's width is fractional (1424.67
+     beside a classic scrollbar) it is a third of a pixel too wide, and the
+     browser shows an empty sideways scrollbar. */
+  .pin-spacer {
+    max-width: 100%;
+  }
+
   /* Lenis smooth-scroll rules, after lenis/dist/lenis.css; `.lenis-smooth`
      is this site's addition. */
   html.lenis,
